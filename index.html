@@ -240,7 +240,7 @@
                 <input
                   id="athleteName"
                   type="text"
-                  value="امیرحسین رضایی"
+                  value=""
                   placeholder="مثلاً سارا محمدی"
                   class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none"
                 />
@@ -856,7 +856,7 @@
           <!-- محدودیت‌ها و شرایط گوارشی/پزشکی تغذیه -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-semibold text-slate-700">شرایط گوارشی و حساسیت‌های غذایی (قابل انتخاب چندتایی)</label>
+              <label class="text-xs font-semibold text-slate-700">بیماری‌ها، محدودیت‌های بالینی و حساسیت‌های غذایی (مبتنی بر PubMed — قابل انتخاب چندتایی)</label>
               <span class="text-[11px] text-slate-400">اعمال در توصیه‌های تغذیه‌ای</span>
             </div>
             <div id="dietConditionsContainer" class="flex flex-wrap gap-2"></div>
@@ -907,8 +907,8 @@
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-800">۲. چیدمان وعده‌های غذایی روزانه</h3>
-            <p class="text-xs text-slate-500 mt-0.5">وعده‌ها را بر اساس مقادیر محاسبه‌شده بالا ثبت کنید یا متن کامل را کپی نمایید.</p>
+            <h3 class="text-sm sm:text-base font-bold text-slate-800">۲. چیدمان برنامه غذایی هفتگی (شنبه تا جمعه)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">روز هفته را انتخاب کنید و وعده‌های همان روز را بچینید؛ می‌توانید برنامه یک روز را به سایر روزها هم کپی کنید.</p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <button
@@ -918,6 +918,14 @@
             >
               ذخیره برنامه
             </button>
+            <select
+              id="nutritionExportScope"
+              aria-label="بازه خروجی عکس برنامه غذایی"
+              class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none"
+            >
+              <option value="week">عکس کل هفته</option>
+              <option value="day">عکس فقط روز فعال</option>
+            </select>
             <button
               id="exportNutritionImageBtn"
               type="button"
@@ -934,15 +942,79 @@
             </button>
           </div>
         </div>
+
+        <!-- انتخاب روزهای هفته (شنبه تا جمعه) برای برنامه غذایی -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-3 space-y-2.5">
+          <div id="nutritionDayTabs" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="activeNutDayLabel" class="text-xs font-bold text-indigo-700">در حال ثبت برنامه روز: شنبه</span>
+              <button
+                id="autoGenNutDayBtn"
+                type="button"
+                class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 shadow-sm cursor-pointer transition-colors"
+              >
+                چیدمان هوشمند ایرانی (همین روز)
+              </button>
+              <button
+                id="autoGenNutWeekBtn"
+                type="button"
+                class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-3 py-1.5 shadow-sm cursor-pointer transition-colors"
+              >
+                چیدمان هوشمند کل هفته (شنبه تا جمعه)
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <select
+                id="copyNutDayTargetSelect"
+                aria-label="مقصد کپی برنامه روزانه"
+                class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-medium text-slate-700 focus:border-indigo-500 focus:outline-none"
+              >
+                <option value="all">کپی این روز به همه روزهای هفته</option>
+                <option value="شنبه">کپی به شنبه</option>
+                <option value="یکشنبه">کپی به یکشنبه</option>
+                <option value="دوشنبه">کپی به دوشنبه</option>
+                <option value="سه‌شنبه">کپی به سه‌شنبه</option>
+                <option value="چهارشنبه">کپی به چهارشنبه</option>
+                <option value="پنجشنبه">کپی به پنجشنبه</option>
+                <option value="جمعه">کپی به جمعه</option>
+              </select>
+              <button
+                id="copyNutDayBtn"
+                type="button"
+                class="rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold px-2.5 py-1.5 cursor-pointer"
+              >
+                کپی برنامه
+              </button>
+              <button
+                id="clearNutDayBtn"
+                type="button"
+                class="rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 cursor-pointer"
+              >
+                پاک کردن این روز
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- فیلتر دسته‌بندی بانک جامع ۴۰۰+ ماده غذایی ایرانی و ورزشی -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-700">بانک جامع مواد غذایی و غذاهای ایرانی</span>
+            <span id="foodDbCountBadge" class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-lg"></span>
+          </div>
+          <div id="foodCategoryTabs" class="flex flex-wrap gap-1.5"></div>
+        </div>
         <form id="nutritionForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5" novalidate>
           <div class="sm:col-span-2">
             <select id="mealTimeSelect" class="w-full rounded-xl border border-slate-300 px-2.5 py-2.5 text-xs bg-white focus:border-indigo-500 focus:outline-none">
               <option value="صبحانه">صبحانه</option>
               <option value="میان‌وعده صبح">میان‌وعده صبح</option>
               <option value="ناهار">ناهار</option>
+              <option value="میان‌وعده عصر">میان‌وعده عصر</option>
               <option value="قبل از تمرین">قبل از تمرین</option>
               <option value="بعد از تمرین">بعد از تمرین</option>
               <option value="شام">شام</option>
+              <option value="میان‌وعده شب">میان‌وعده شب</option>
               <option value="قبل از خواب">قبل از خواب</option>
             </select>
           </div>
@@ -991,14 +1063,16 @@
           </div>
         </form>
         <p id="foodLivePreview" class="hidden text-[11px] text-indigo-700 bg-indigo-50/70 px-3 py-1.5 rounded-xl"></p>
+        <div id="foodRestrictionWarning" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs text-rose-800 leading-relaxed space-y-1"></div>
         <p id="nutritionNotice" class="hidden text-xs text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl"></p>
+        <div id="nutritionClinicalAlerts" class="hidden rounded-2xl border border-rose-200 bg-rose-50/80 p-3.5 space-y-1.5 text-xs"></div>
         <ul id="nutritionList" class="space-y-2.5"></ul>
         <p id="nutritionEmpty" class="text-xs text-slate-400 text-center py-6">هنوز ماده غذایی برای این ورزشکار ثبت نشده است.</p>
 
         <!-- بخش مجزا: تراز تامین‌شده و باقی‌مانده تا هدف روزانه (بدون دستکاری کارت‌های هدف بالا) -->
         <div id="nutritionProgressCard" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3 mt-4">
           <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-200 pb-2">
-            <h4 class="text-xs sm:text-sm font-bold text-slate-800">تراز برنامه نوشته‌شده (تامین‌شده در برابر باقی‌مانده تا هدف)</h4>
+            <h4 id="nutritionProgressTitle" class="text-xs sm:text-sm font-bold text-slate-800">تراز برنامه نوشته‌شده — شنبه (تامین‌شده در برابر باقی‌مانده تا هدف)</h4>
             <span id="nutritionOverallPercent" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">۰٪ تامین شده</span>
           </div>
           <div id="nutritionProgressBars" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -1686,29 +1760,32 @@
         .toLowerCase();
     }
 
-    function createDefaultProfile(customName = 'امیرحسین رضایی') {
+    let draftProfile = null;
+
+    function createBlankDraftProfile() {
       return {
-        id: 'ath_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-        athleteName: customName,
+        id: '__draft__',
+        isDraft: true,
+        athleteName: '',
         fileNumber: generateNextFileNumber(),
         programWeeks: 6,
         gender: 'male',
-        age: 26,
-        weightKg: 75,
-        heightCm: 176,
+        age: '',
+        weightKg: '',
+        heightCm: '',
         trainingHistory: 'intermediate',
-        medicalHistory: 'ندارد',
-        medicationHistory: 'ندارد',
+        medicalHistory: '',
+        medicationHistory: '',
         goal: 'hypertrophy',
         daysCount: 4,
-        weakMuscles: ['shoulders', 'chest'],
-        strongMuscles: ['legs'],
+        weakMuscles: [],
+        strongMuscles: [],
         isolatedLegDay: false,
         dedicatedMuscle: '',
         coachRulesText: '',
         nutritionProfile: {
-          weightKg: 75,
-          heightCm: 176,
+          weightKg: '',
+          heightCm: '',
           mealsPerDay: 5,
           activityFactor: 1.55,
           dietGoal: 'bulk',
@@ -1734,12 +1811,50 @@
       };
     }
 
+    function createDefaultProfile(customName = '') {
+      const p = createBlankDraftProfile();
+      p.id = 'ath_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      p.isDraft = false;
+      p.athleteName = customName;
+      return p;
+    }
+
     function getActiveProfile() {
-      return profiles.find((p) => p.id === activeProfileId) || profiles[0];
+      if (activeProfileId) {
+        const found = profiles.find((p) => p.id === activeProfileId);
+        if (found) return found;
+      }
+      if (!draftProfile) draftProfile = createBlankDraftProfile();
+      return draftProfile;
+    }
+
+    function promoteDraftIfNeeded(p) {
+      if (p && p.isDraft) {
+        const typedName = (document.getElementById('athleteName')?.value || '').trim();
+        p.id = 'ath_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        p.isDraft = false;
+        p.athleteName = p.athleteName || typedName || `ورزشکار ${p.fileNumber || generateNextFileNumber()}`;
+        if (!p.fileNumber) p.fileNumber = generateNextFileNumber();
+        profiles.push(p);
+        activeProfileId = p.id;
+        draftProfile = createBlankDraftProfile();
+        renderProfileSelector();
+      }
     }
 
     function saveProfilesToStorage() {
       try {
+        const cur = getActiveProfile();
+        if (cur && cur.isDraft) {
+          const hasData = Boolean(
+            (cur.athleteName && cur.athleteName.trim()) ||
+            (cur.planDays && cur.planDays.length > 0) ||
+            (cur.nutritionPlan && cur.nutritionPlan.length > 0) ||
+            (cur.supplementsPlan && cur.supplementsPlan.length > 0) ||
+            (cur.medicationPlan && cur.medicationPlan.length > 0)
+          );
+          if (hasData) promoteDraftIfNeeded(cur);
+        }
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ activeProfileId, profiles }));
         document.getElementById('saveStatusBadge').textContent = 'ذخیره شده';
       } catch (err) {
@@ -1748,55 +1863,64 @@
     }
 
     function loadProfilesFromStorage() {
+      profiles = [];
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
-            profiles = parsed.profiles.map((p) => ({
-              fileNumber: 'PR-101',
-              programWeeks: 6,
-              weightKg: 75,
-              heightCm: 176,
-              nutritionProfile: {
-                weightKg: 75,
-                heightCm: 176,
-                mealsPerDay: 5,
-                activityFactor: 1.55,
-                dietGoal: 'bulk',
-                dietStyle: 'balanced',
-                conditions: []
-              },
-              nutritionPlan: [],
-              supplementsPlan: [],
-              medicationPlan: [],
-        labResults: {
-          date: '',
-          vitD: '',
-          ferritin: '',
-          tsh: '',
-          fbs: '',
-          liver: '',
-          notes: ''
-        },
-              progressNotes: [],
-              planHistory: [],
-              isolatedLegDay: false,
-              dedicatedMuscle: '',
-              coachRulesText: '',
-              ...p
-            }));
-            activeProfileId = parsed.activeProfileId || profiles[0].id;
-            return;
+            profiles = parsed.profiles
+              .filter((p) => {
+                // حذف خودکار پرونده آزمایشی پیش‌فرض قبلی در صورت دست‌نخورده بودن
+                const isUntouchedDummy =
+                  p.athleteName === 'امیرحسین رضایی' &&
+                  (!p.planHistory || p.planHistory.length === 0) &&
+                  (!p.nutritionPlan || p.nutritionPlan.length === 0) &&
+                  (!p.supplementsPlan || p.supplementsPlan.length === 0) &&
+                  (!p.medicationPlan || p.medicationPlan.length === 0);
+                return !isUntouchedDummy;
+              })
+              .map((p) => ({
+                fileNumber: 'PR-101',
+                programWeeks: 6,
+                weightKg: '',
+                heightCm: '',
+                nutritionProfile: {
+                  weightKg: '',
+                  heightCm: '',
+                  mealsPerDay: 5,
+                  activityFactor: 1.55,
+                  dietGoal: 'bulk',
+                  dietStyle: 'balanced',
+                  conditions: []
+                },
+                nutritionPlan: [],
+                supplementsPlan: [],
+                medicationPlan: [],
+                labResults: {
+                  date: '',
+                  vitD: '',
+                  ferritin: '',
+                  tsh: '',
+                  fbs: '',
+                  liver: '',
+                  notes: ''
+                },
+                progressNotes: [],
+                planHistory: [],
+                isolatedLegDay: false,
+                dedicatedMuscle: '',
+                coachRulesText: '',
+                ...p
+              }));
           }
         }
       } catch (err) {
         // نادیده گرفتن خطا
       }
-      const starter = createDefaultProfile();
-      generatePlanForProfile(starter);
-      profiles = [starter];
-      activeProfileId = starter.id;
+      // همیشه با صفحه خالی (پرونده جدید) شروع کن؛ ورزشکار فقط در صورت انتخاب مربی باز شود
+      activeProfileId = '';
+      draftProfile = createBlankDraftProfile();
     }
 
     function loadApiKeySettings() {
@@ -1986,16 +2110,16 @@
 
     function syncFormFromActiveProfile() {
       const p = getActiveProfile();
-      document.getElementById('athleteName').value = p.athleteName;
-      document.getElementById('fileNumberInput').value = p.fileNumber || 'PR-101';
+      document.getElementById('athleteName').value = p.athleteName || '';
+      document.getElementById('fileNumberInput').value = p.fileNumber || generateNextFileNumber();
       document.getElementById('programWeeksInput').value = p.programWeeks || 6;
-      document.getElementById('genderSelect').value = p.gender;
-      document.getElementById('ageInput').value = p.age;
-      document.getElementById('profileWeightInput').value = p.weightKg || (p.nutritionProfile && p.nutritionProfile.weightKg) || 75;
-      document.getElementById('profileHeightInput').value = p.heightCm || (p.nutritionProfile && p.nutritionProfile.heightCm) || 176;
-      document.getElementById('trainingHistorySelect').value = p.trainingHistory;
-      document.getElementById('medicalHistoryInput').value = p.medicalHistory;
-      document.getElementById('medicationHistoryInput').value = p.medicationHistory;
+      document.getElementById('genderSelect').value = p.gender || 'male';
+      document.getElementById('ageInput').value = p.age !== undefined && p.age !== null ? p.age : '';
+      document.getElementById('profileWeightInput').value = p.weightKg || (p.nutritionProfile && p.nutritionProfile.weightKg) || '';
+      document.getElementById('profileHeightInput').value = p.heightCm || (p.nutritionProfile && p.nutritionProfile.heightCm) || '';
+      document.getElementById('trainingHistorySelect').value = p.trainingHistory || 'intermediate';
+      document.getElementById('medicalHistoryInput').value = p.medicalHistory || '';
+      document.getElementById('medicationHistoryInput').value = p.medicationHistory || '';
       document.getElementById('goalSelect').value = p.goal;
       document.getElementById('daysSelect').value = String(p.daysCount);
       document.getElementById('isolatedLegDayCheckbox').checked = Boolean(p.isolatedLegDay);
@@ -2016,6 +2140,16 @@
       const query = normalizeSearchText(searchEl ? searchEl.value : '');
       select.innerHTML = '';
 
+      if (!query) {
+        const blankOpt = document.createElement('option');
+        blankOpt.value = '';
+        blankOpt.textContent = profiles.length > 0
+          ? `— پرونده جدید (صفحه خالی) | ${toPersianDigits(profiles.length)} پرونده ذخیره‌شده —`
+          : '— پرونده جدید (صفحه خالی) —';
+        if (!activeProfileId) blankOpt.selected = true;
+        select.appendChild(blankOpt);
+      }
+
       const filtered = profiles.filter((p) => {
         if (!query) return true;
         const nameNorm = normalizeSearchText(p.athleteName);
@@ -2023,7 +2157,7 @@
         return nameNorm.includes(query) || codeNorm.includes(query);
       });
 
-      if (filtered.length === 0) {
+      if (query && filtered.length === 0) {
         const opt = document.createElement('option');
         opt.value = '';
         opt.textContent = 'پرونده‌ای با این نام یا کد یافت نشد';
@@ -2036,7 +2170,8 @@
       filtered.forEach((p) => {
         const opt = document.createElement('option');
         opt.value = p.id;
-        opt.textContent = `${p.fileNumber || 'PR-101'} — ${p.athleteName} (${toPersianDigits(p.age)} ساله)`;
+        const ageTxt = p.age ? ` (${toPersianDigits(p.age)} ساله)` : '';
+        opt.textContent = `${p.fileNumber || 'PR-101'} — ${p.athleteName || 'بدون نام'}${ageTxt}`;
         if (p.id === activeProfileId) opt.selected = true;
         select.appendChild(opt);
       });
@@ -2222,7 +2357,7 @@
     function renderPlan() {
       const p = getActiveProfile();
       const split = SPLITS[p.daysCount];
-      document.getElementById('planHeading').textContent = `پرونده: ${p.athleteName}`;
+      document.getElementById('planHeading').textContent = p.athleteName ? `پرونده: ${p.athleteName}` : 'پرونده جدید (برنامه خالی)';
       document.getElementById('splitBadge').textContent = split.name;
 
       let totalExercises = 0;
@@ -2247,7 +2382,7 @@
       const metaContainer = document.getElementById('profileMetaBadges');
       metaContainer.innerHTML = '';
       const badges = [
-        `${p.gender === 'male' ? 'آقا' : 'خانم'} • ${toPersianDigits(p.age)} ساله • ${toPersianDigits(p.weightKg || 75)} ک‌گ / ${toPersianDigits(p.heightCm || 176)} س‌م`,
+        `${p.gender === 'male' ? 'آقا' : 'خانم'}${p.age ? ' • ' + toPersianDigits(p.age) + ' ساله' : ''}${p.weightKg ? ' • ' + toPersianDigits(p.weightKg) + ' ک‌گ' : ''}${p.heightCm ? ' / ' + toPersianDigits(p.heightCm) + ' س‌م' : ''}`,
         historyLabels[p.trainingHistory],
         `بیماری/آسیب: ${p.medicalHistory || 'ندارد'}`,
         `دارو/مکمل: ${p.medicationHistory || 'ندارد'}`
@@ -2333,14 +2468,8 @@
         dayTabs.appendChild(btn);
       });
 
-      const currentDay = p.planDays[p.activeDayIndex];
       const dayContent = document.getElementById('dayContent');
       dayContent.innerHTML = '';
-
-      const dayTitleEl = document.createElement('div');
-      dayTitleEl.className = 'text-sm font-bold text-indigo-700 bg-indigo-50/70 px-3.5 py-2 rounded-xl';
-      dayTitleEl.textContent = currentDay.title;
-      dayContent.appendChild(dayTitleEl);
 
       const customMuscleSelect = document.getElementById('customMuscleSelect');
       customMuscleSelect.innerHTML = '';
@@ -2350,6 +2479,23 @@
         opt.textContent = m.label;
         customMuscleSelect.appendChild(opt);
       });
+
+      const currentDay = p.planDays[p.activeDayIndex];
+      if (!currentDay) {
+        dayContent.innerHTML = `
+          <div class="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 p-8 text-center space-y-2">
+            <p class="text-sm font-bold text-slate-700">صفحه آماده برای نوشتن برنامه جدید است</p>
+            <p class="text-xs text-slate-500 leading-relaxed">نام و مشخصات ورزشکار را در فرم سمت راست وارد کنید و دکمه «ثبت و تولید برنامه تمرینی» را بزنید، یا از منوی بالای صفحه یکی از پرونده‌های ذخیره‌شده را انتخاب کنید.</p>
+          </div>
+        `;
+        renderPosterCanvas();
+        return;
+      }
+
+      const dayTitleEl = document.createElement('div');
+      dayTitleEl.className = 'text-sm font-bold text-indigo-700 bg-indigo-50/70 px-3.5 py-2 rounded-xl';
+      dayTitleEl.textContent = currentDay.title;
+      dayContent.appendChild(dayTitleEl);
 
       currentDay.groups.forEach((group) => {
         const card = document.createElement('div');
@@ -2688,6 +2834,18 @@
       const scope = document.getElementById('posterScopeSelect').value;
       const topOffset = parseInt(document.getElementById('posterTopOffset').value, 10) || 140;
 
+      if (!p.planDays || p.planDays.length === 0) {
+        canvas.width = 900;
+        canvas.height = 500;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 26px Vazirmatn, Tahoma, sans-serif';
+        ctx.fillText('هنوز برنامه تمرینی برای این پرونده ثبت نشده است', 450, 260);
+        return;
+      }
       const daysToDraw = scope === 'active'
         ? [{ day: p.planDays[p.activeDayIndex], idx: p.activeDayIndex }]
         : p.planDays.map((day, idx) => ({ day, idx }));
@@ -3105,21 +3263,40 @@ ${planText}
       let groupedSections = [];
 
       if (sectionType === 'nutrition') {
-        titleText = 'برنامه غذایی اختصاصی';
+        const exportScope = document.getElementById('nutritionExportScope')?.value || 'week';
+        const activeDay = getActiveNutritionDay(p);
+        titleText = exportScope === 'day'
+          ? `برنامه غذایی اختصاصی — ${activeDay}`
+          : 'برنامه غذایی هفتگی (شنبه تا جمعه)';
         const m = calculateNutritionMetrics(p);
+        const safeName = p.athleteName || 'ورزشکار';
         subTags = [
-          `نام: ${p.athleteName}`,
+          `نام: ${safeName}`,
           `کد پرونده: ${p.fileNumber || 'PR-101'}`,
-          `هدف: ${toPersianDigits(m.targetCal)} kcal | P:${toPersianDigits(m.proteinG)}g | C:${toPersianDigits(m.carbG)}g | F:${toPersianDigits(m.fatG)}g`
+          `هدف روزانه: ${toPersianDigits(m.targetCal)} kcal | P:${toPersianDigits(m.proteinG)}g | C:${toPersianDigits(m.carbG)}g | F:${toPersianDigits(m.fatG)}g`
         ];
-        const map = new Map();
-        (p.nutritionPlan || []).forEach((it) => {
-          const k = it.mealTime || 'وعده';
-          if (!map.has(k)) map.set(k, []);
-          map.get(k).push(`${it.desc}${it.macros ? ' — ' + it.macros : ''}`);
+        const mealOrder = ['صبحانه', 'میان‌وعده صبح', 'ناهار', 'میان‌وعده عصر', 'قبل از تمرین', 'بعد از تمرین', 'شام', 'میان‌وعده شب', 'قبل از خواب'];
+        const daysToExport = exportScope === 'day' ? [activeDay] : NUTRITION_WEEKDAYS;
+        daysToExport.forEach((dayName) => {
+          const dayItems = (p.nutritionPlan || []).filter((it) => (it.day || 'شنبه') === dayName);
+          if (dayItems.length === 0) return;
+          const map = new Map();
+          dayItems.forEach((it) => {
+            const k = it.mealTime || 'وعده';
+            if (!map.has(k)) map.set(k, []);
+            map.get(k).push(`${it.desc}${it.macros ? ' — ' + it.macros : ''}`);
+          });
+          const sortedMeals = Array.from(map.keys()).sort((a, b) => {
+            const ia = mealOrder.indexOf(a);
+            const ib = mealOrder.indexOf(b);
+            return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+          });
+          sortedMeals.forEach((mealLabel) => {
+            const cardLabel = exportScope === 'day' ? mealLabel : `${dayName} — ${mealLabel}`;
+            groupedSections.push({ label: cardLabel, items: map.get(mealLabel) });
+          });
         });
-        map.forEach((items, label) => groupedSections.push({ label, items }));
-        lastModalDownloadName = `nutrition-${p.athleteName.replace(/\s+/g, '-')}.png`;
+        lastModalDownloadName = `nutrition-${safeName.replace(/\s+/g, '-')}.png`;
       } else if (sectionType === 'supplements') {
         titleText = 'برنامه مکمل‌های ورزشی';
         subTags = [
@@ -3324,23 +3501,19 @@ ${planText}
     });
 
     document.getElementById('athleteProfileSelect').addEventListener('change', (e) => {
-      if (!e.target.value) return;
-      activeProfileId = e.target.value;
+      activeProfileId = e.target.value || '';
+      if (!activeProfileId) {
+        draftProfile = createBlankDraftProfile();
+      }
       document.getElementById('profileActionNotice').classList.add('hidden');
-      saveProfilesToStorage();
       syncFormFromActiveProfile();
       renderPlan();
     });
 
     document.getElementById('newProfileBtn').addEventListener('click', () => {
-      const newNum = profiles.length + 1;
-      const fresh = createDefaultProfile(`ورزشکار جدید ${toPersianDigits(newNum)}`);
-      fresh.weakMuscles = [];
-      fresh.strongMuscles = [];
-      generatePlanForProfile(fresh);
-      profiles.push(fresh);
-      activeProfileId = fresh.id;
-      saveProfilesToStorage();
+      activeProfileId = '';
+      draftProfile = createBlankDraftProfile();
+      document.getElementById('profileSearchInput').value = '';
       renderProfileSelector();
       syncFormFromActiveProfile();
       renderPlan();
@@ -3350,14 +3523,18 @@ ${planText}
 
     document.getElementById('deleteProfileBtn').addEventListener('click', () => {
       const notice = document.getElementById('profileActionNotice');
-      if (profiles.length <= 1) {
-        notice.textContent = 'حداقل یک پرونده باید در سیستم باقی بماند.';
+      if (!activeProfileId) {
+        draftProfile = createBlankDraftProfile();
+        syncFormFromActiveProfile();
+        renderPlan();
+        notice.textContent = 'فرم جدید پاک‌سازی شد.';
         notice.classList.remove('hidden');
         return;
       }
       notice.classList.add('hidden');
       profiles = profiles.filter((p) => p.id !== activeProfileId);
-      activeProfileId = profiles[0].id;
+      activeProfileId = '';
+      draftProfile = createBlankDraftProfile();
       saveProfilesToStorage();
       renderProfileSelector();
       syncFormFromActiveProfile();
@@ -3729,12 +3906,158 @@ ${planText}
       btn.addEventListener('click', () => switchProgramTab(btn.dataset.tab));
     });
 
+    // شرایط بالینی و محدودیت‌های غذایی مبتنی بر شواهد PubMed (Medical Nutrition Therapy)
     const DIET_CONDITIONS = [
-      { id: 'celiac', label: 'سلیاک / بدون گلوتن', advice: 'سلیاک (بدون گلوتن): حذف کامل گندم، جو و چاودار؛ تامین کربوهیدرات از برنج، سیب‌زمینی، کینوا، ذرت و جو دوسر فاقد گلوتن.' },
-      { id: 'digestive', label: 'مشکلات گوارشی / IBS و نفخ', advice: 'مشکلات گوارشی: تقسیم غذا به ۵ تا ۶ وعده سبک‌تر، استفاده از سبزیجات پخته و کربوهیدرات‌های زودهضم (برنج سفید، موز)، کاهش فیبر خام و غذاهای سرخ‌کردنی.' },
-      { id: 'lactose', label: 'عدم تحمل لاکتوز', advice: 'عدم تحمل لاکتوز: جایگزینی شیر و لبنیات معمولی با نوع بدون لاکتوز، وی ایزوله، تخم‌مرغ، مرغ و ماهی.' },
-      { id: 'low_gi', label: 'کنترل قند خون / مقاومت به انسولین', advice: 'کنترل قند خون: استفاده از کربوهیدرات‌های با شاخص گلیسمی پایین (جو دوسر، حبوبات، برنج قهوه‌ای) همراه با پروتئین و چربی مفید در هر وعده.' }
+      {
+        id: 'hypertension',
+        label: 'فشار خون بالا (DASH)',
+        pmid: 'PMID: 34117485, 11936420',
+        advice: 'فشار خون بالا (الگوی DASH — PubMed 34117485): محدودیت سدیم به کمتر از ۲.۴ گرم در روز (زیر ۶ گرم نمک)، افزایش نسبت پتاسیم به سدیم، حذف ترشی/خیارشور، کشک و پنیرهای شور و گوشت‌های فرآوری‌شده.',
+        warnPattern: /خیارشور|ترشی|کشک|لیقوان|فتا|سس سویا|ژامبون|سوسیس|کوبیده رستورانی|دوغ|تن ماهی در آب‌نمک|کله‌پاچه|آبگوشت سنتی/,
+        warnReason: 'دارای سدیم/نمک بالا است و در فشار خون بالا باید محدود یا حذف شود (الگوی DASH).'
+      },
+      {
+        id: 'low_gi',
+        label: 'دیابت / قند خون بالا (Low-GI)',
+        pmid: 'PMID: 10805824, 33162192',
+        advice: 'دیابت و کنترل قند خون (PubMed 10805824, 33162192): افزایش فیبر محلول، انتخاب کربوهیدرات‌های با شاخص گلیسمی پایین (برنج قهوه‌ای، جو دوسر، نان جو، عدس، کینوا) و پرهیز از قندهای ساده، شیره‌ها و آبمیوه‌ها.',
+        warnPattern: /شیره|عسل|خرما|آب پرتقال|آب سیب|آب هویج|آب انار|آب هندوانه|نان سفید|لواش|باگت|کورن‌فلکس|شله‌زرد|حلوا ارده|شیرین‌پلو|مربا|کیک|بستنی|ته‌دیگ/,
+        warnReason: 'شاخص گلیسمی یا قند ساده بالایی دارد و می‌تواند قند خون پس از وعده را افزایش دهد.'
+      },
+      {
+        id: 'dyslipidemia',
+        label: 'چربی خون / کلسترول بالا',
+        pmid: 'PMID: 20433126, 32692035',
+        advice: 'چربی خون و کلسترول بالا (PubMed 20433126, 32692035): کاهش جدی چربی اشباع و کربوهیدرات تصفیه‌شده، افزایش فیبر محلول (جو دوسر، حبوبات)، روغن زیتون، مغزهای خام و ماهی‌های غنی از امگا ۳ (سالمون، قزل‌آلا).',
+        warnPattern: /خامه|سرشیر|کره حیوانی|روغن حیوانی|کله‌پاچه|شیشلیک|کوبیده رستورانی|چدار|گودا|پارمسان|پنیر خامه‌ای|سیب‌زمینی سرخ‌کرده|آبگوشت سنتی|جگر|زرده تخم‌مرغ|زبان گوسفندی|قورمه‌سبزی مجلسی|فسنجان مجلسی/,
+        warnReason: 'دارای چربی اشباع یا کلسترول بالاست و در اختلال چربی خون توصیه نمی‌شود.'
+      },
+      {
+        id: 'fatty_liver',
+        label: 'کبد چرب (NAFLD/MASLD)',
+        pmid: 'PMID: 28371239, 36517001',
+        advice: 'کبد چرب غیرالکلی (PubMed 28371239, 36517001): الگوی غذایی مدیترانه‌ای (روغن زیتون، ماهی، مغزها، غلات کامل، سبزیجات) همراه با محدودیت جدی فروکتوز افزوده، شیره‌ها، آبمیوه‌ها، گوشت فرآوری‌شده و سرخ‌کردنی‌ها.',
+        warnPattern: /شیره|عسل|آب پرتقال|آب سیب|آب انار|سیب‌زمینی سرخ‌کرده|کوبیده رستورانی|ژامبون|سوسیس|خامه|سرشیر|کره حیوانی|روغن حیوانی|شله‌زرد|حلوا ارده|کله‌پاچه|شیشلیک/,
+        warnReason: 'به دلیل فروکتوز/قند ساده یا چربی اشباع بالا برای کبد چرب نامناسب است.'
+      },
+      {
+        id: 'ckd',
+        label: 'بیماری کلیوی (CKD)',
+        pmid: 'PMID: 32829751',
+        advice: 'بیماری مزمن کلیوی (KDOQI 2020 — PubMed 32829751): کنترل دقیق پروتئین (پرهیز از رژیم‌های پرپروتئین بدون مجوز نفرولوژیست)، محدودیت سدیم و پایش پتاسیم و فسفر در رژیم غذایی.',
+        warnPattern: /پروتئین وی|کازئین|پروتئین بار|موز|سیب‌زمینی|گوجه‌فرنگی|اسفناج|کشک|ترشی|خیارشور|آووکادو|عدس|لوبیا|نخود|بادام|گردو|پسته|لبو|پرتقال|خرما/,
+        warnReason: 'از نظر پروتئین غلیظ، پتاسیم، فسفر یا سدیم نیاز به کنترل دقیق در بیماری کلیوی دارد.'
+      },
+      {
+        id: 'gout',
+        label: 'نقرس / اسید اوریک بالا',
+        pmid: 'PMID: 20035225, 24553148',
+        advice: 'نقرس و اسید اوریک بالا (PubMed 20035225, 24553148): محدودیت پورین روزانه (زیر ۴۰۰ میلی‌گرم)، پرهیز از احشاء (جگر، دل، کله‌پاچه)، کاهش گوشت قرمز، میگو، ساردین/کیلکا و نوشیدنی‌های پرفروکتوز؛ اولویت با لبنیات کم‌چرب، تخم‌مرغ و مرغ.',
+        warnPattern: /جگر|دل |سنگدان|زبان گوسفندی|کله‌پاچه|گوسفندی|گوساله|شیشلیک|کباب برگ|کوبیده|چنجه|بختیاری|میگو|ساردین|کیلکا|خال‌مخالی|شیره|آب پرتقال|آب سیب/,
+        warnReason: 'دارای پورین بالا (یا فروکتوز بالا) است و می‌تواند اسید اوریک و حملات نقرس را تشدید کند.'
+      },
+      {
+        id: 'gerd',
+        label: 'رفلاکس معده (GERD)',
+        pmid: 'PMID: 37094911, 28521699',
+        advice: 'رفلاکس معده (PubMed 37094911, 28521699): پرهیز از محرک‌های اسید (قهوه، شکلات تلخ، مرکبات، گوجه و رب، غذاهای چرب/سرخ‌کرده، فلفل تند، نعناع) و رعایت فاصله ۳ تا ۴ ساعت بین شام و خواب.',
+        warnPattern: /قهوه|اسپرسو|آمریکانو|کاپوچینو|لاته|شکلات تلخ|پرتقال|نارنگی|لیمو|گریپ‌فروت|گوجه‌فرنگی|املت گوجه|رب |فلفل|نعناع|موهیتو|سیب‌زمینی سرخ‌کرده|کوبیده رستورانی|ترشی|سس تند/,
+        warnReason: 'جزو محرک‌های شایع رفلاکس و سوزش سردل است و بهتر است محدود شود.'
+      },
+      {
+        id: 'pcos',
+        label: 'تخمدان پلی‌کیستیک (PCOS)',
+        pmid: 'PMID: 39753786, 20484445',
+        advice: 'تخمدان پلی‌کیستیک (PubMed 39753786, 20484445): رژیم با شاخص گلیسمی پایین (Low-GI) و کاهش چربی اشباع جهت بهبود حساسیت به انسولین و تنظیم سیکل.',
+        warnPattern: /شیره|عسل|آب پرتقال|آب سیب|نان سفید|لواش|باگت|کورن‌فلکس|شله‌زرد|سیب‌زمینی سرخ‌کرده|خامه|سرشیر|بستنی/,
+        warnReason: 'کربوهیدرات تصفیه‌شده یا چربی اشباع بالا دارد و مقاومت به انسولین در PCOS را تشدید می‌کند.'
+      },
+      {
+        id: 'celiac',
+        label: 'سلیاک / بدون گلوتن',
+        pmid: 'Gluten-Free MNT',
+        advice: 'سلیاک (بدون گلوتن): حذف کامل گندم، جو و چاودار؛ تامین کربوهیدرات از برنج، سیب‌زمینی، کینوا، ذرت و نان‌های فاقد گلوتن.',
+        warnPattern: /سنگک|بربری|تافتون|لواش|باگت|نان جو|تست |چاودار|ماکارونی|پاستا(?! نخود| عدس)|بلغور|گندم|حلیم|رشته|بیسکویت|ساقه‌طلایی|پیتزا|لازانیا|سمبوسه|پیراشکی|سمولینا|کوسکوس/,
+        warnReason: 'حاوی گلوتن (گندم/جو/چاودار) است و برای بیماران سلیاک ممنوع می‌باشد.'
+      },
+      {
+        id: 'lactose',
+        label: 'عدم تحمل لاکتوز',
+        pmid: 'Lactose-Free MNT',
+        advice: 'عدم تحمل لاکتوز: جایگزینی شیر و لبنیات معمولی با نوع بدون لاکتوز، شیرهای گیاهی (بادام/سویا/جو)، وی ایزوله، تخم‌مرغ، مرغ و ماهی.',
+        warnPattern: /(?:شیر(?! بدون لاکتوز| بادام| سویا| جو| نارگیل| پروتئینی کاله)|ماست(?! بدون لاکتوز)|پنیر(?! توفو)|خامه|سرشیر|دوغ|کفیر|کشک|بستنی|لاته با شیر کم‌چرب|کاپوچینو)/,
+        warnReason: 'حاوی لاکتوز لبنی است و در عدم تحمل لاکتوز می‌تواند باعث نفخ و دل‌درد شود.'
+      },
+      {
+        id: 'digestive',
+        label: 'گوارش حساس / IBS و نفخ',
+        pmid: 'Low-FODMAP MNT',
+        advice: 'گوارش حساس / IBS: تقسیم غذا به ۵ تا ۶ وعده سبک‌تر، استفاده از سبزیجات پخته و کربوهیدرات‌های زودهضم (برنج سفید، سیب‌زمینی)، کاهش حبوبات نفاخ، کلم خام، پیاز و سیر خام.',
+        warnPattern: /نخود|لوبیا|عدس|باقالی|لپه|ماش|کلم |بروکلی|گل‌کلم|پیاز|سیر|آش رشته|آبگوشت|فلافل|حمص|ترشی/,
+        warnReason: 'جزو غذاهای نفاخ / پرفودمپ است و ممکن است علائم IBS و نفخ را تشدید کند.'
+      }
     ];
+
+    function checkFoodClinicalWarnings(foodName, p) {
+      const np = ensureNutritionProfile(p);
+      const activeIds = new Set(np.conditions || []);
+      // تشخیص هوشمند کمکی از سابقه پزشکی ثبت‌شده در پروفایل اصلی
+      const medHist = normalizeSearchText(p.medicalHistory || '');
+      if (/فشار خون|پرفشاری/.test(medHist)) activeIds.add('hypertension');
+      if (/دیابت|قند خون/.test(medHist)) activeIds.add('low_gi');
+      if (/چربی خون|کلسترول|تری گلیسرید/.test(medHist)) activeIds.add('dyslipidemia');
+      if (/کبد چرب/.test(medHist)) activeIds.add('fatty_liver');
+      if (/کلیه|کلیوی/.test(medHist)) activeIds.add('ckd');
+      if (/نقرس|اسید اوریک/.test(medHist)) activeIds.add('gout');
+      if (/رفلاکس|معده|زخم معده/.test(medHist)) activeIds.add('gerd');
+      if (/سلیاک|گلوتن/.test(medHist)) activeIds.add('celiac');
+      if (/لاکتوز/.test(medHist)) activeIds.add('lactose');
+
+      const warnings = [];
+      activeIds.forEach((cid) => {
+        const cond = DIET_CONDITIONS.find((c) => c.id === cid);
+        if (cond && cond.warnPattern && cond.warnPattern.test(foodName || '')) {
+          warnings.push({ condLabel: cond.label, reason: cond.warnReason, pmid: cond.pmid });
+        }
+      });
+      return warnings;
+    }
+
+    function renderNutritionClinicalAudit(p, dayEntries) {
+      const box = document.getElementById('nutritionClinicalAlerts');
+      if (!box) return;
+      const np = ensureNutritionProfile(p);
+      const activeConds = np.conditions || [];
+      const issues = [];
+
+      // بررسی تداخل پروتئین بالا با بیماری کلیوی
+      if (activeConds.includes('ckd') && (np.dietStyle === 'high_protein' || np.dietStyle === 'ultra_protein')) {
+        issues.push('⚠️ هشدار مهم کلیوی (KDOQI — PMID: 32829751): رژیم پرپروتئین یا خیلی پرپروتئین در بیماری مزمن کلیوی می‌تواند خطرناک باشد؛ سبک رژیم را به «کم‌پروتئین» تغییر دهید و با نفرولوژیست هماهنگ کنید.');
+      }
+
+      dayEntries.forEach(({ item }) => {
+        const warns = checkFoodClinicalWarnings(item.desc, p);
+        warns.forEach((w) => {
+          issues.push(`⚠️ [${item.mealTime}] «${item.desc}» — تداخل با ${w.condLabel}: ${w.reason} (${w.pmid})`);
+        });
+      });
+
+      if (issues.length === 0) {
+        if (activeConds.length > 0 && dayEntries.length > 0) {
+          box.className = 'rounded-2xl border border-emerald-200 bg-emerald-50/80 p-3 text-xs text-emerald-800 font-semibold';
+          box.innerHTML = '✓ بررسی بالینی انجام شد: تمام غذاهای ثبت‌شده این روز با محدودیت‌های پزشکی انتخاب‌شده سازگار هستند.';
+          box.classList.remove('hidden');
+        } else {
+          box.classList.add('hidden');
+        }
+        return;
+      }
+
+      box.className = 'rounded-2xl border border-rose-200 bg-rose-50/80 p-3.5 space-y-1.5 text-xs text-rose-800';
+      box.innerHTML = `<p class="font-bold text-rose-900">هشدارهای محدودیت غذایی و بیماری‌ها (${toPersianDigits(issues.length)} مورد نیاز به اصلاح):</p>` +
+        issues.map((msg) => `<p class="leading-relaxed">${msg}</p>`).join('');
+      box.classList.remove('hidden');
+    }
 
     function ensureNutritionProfile(p) {
       if (!p.nutritionProfile) {
@@ -3967,16 +4290,28 @@ ${planText}
         el.textContent = `${p.athleteName} (${p.fileNumber || 'PR-101'})`;
       });
 
-      // رندر برنامه غذایی به‌صورت گروه‌بندی‌شده بر اساس وعده (تمام مواد هر وعده در یک بخش)
+      // رندر تب‌های روزهای هفته (شنبه تا جمعه) و وعده‌های روز فعال
       const nutList = document.getElementById('nutritionList');
       const nutEmpty = document.getElementById('nutritionEmpty');
       p.nutritionPlan = p.nutritionPlan || [];
-      nutList.innerHTML = '';
-      nutEmpty.classList.toggle('hidden', p.nutritionPlan.length > 0);
+      const activeNutDay = getActiveNutritionDay(p);
+      renderNutritionDayTabs(p);
 
-      const mealOrder = ['صبحانه', 'میان‌وعده صبح', 'ناهار', 'قبل از تمرین', 'بعد از تمرین', 'شام', 'قبل از خواب'];
-      const mealGroupsMap = new Map();
+      const dayEntries = [];
       p.nutritionPlan.forEach((item, originalIdx) => {
+        if ((item.day || 'شنبه') === activeNutDay) {
+          dayEntries.push({ item, originalIdx });
+        }
+      });
+
+      nutList.innerHTML = '';
+      nutEmpty.textContent = `هنوز ماده غذایی برای روز «${activeNutDay}» ثبت نشده است.`;
+      nutEmpty.classList.toggle('hidden', dayEntries.length > 0);
+      if (typeof renderNutritionClinicalAudit === 'function') renderNutritionClinicalAudit(p, dayEntries);
+
+      const mealOrder = ['صبحانه', 'میان‌وعده صبح', 'ناهار', 'میان‌وعده عصر', 'قبل از تمرین', 'بعد از تمرین', 'شام', 'میان‌وعده شب', 'قبل از خواب'];
+      const mealGroupsMap = new Map();
+      dayEntries.forEach(({ item, originalIdx }) => {
         const key = item.mealTime || 'سایر وعده‌ها';
         if (!mealGroupsMap.has(key)) mealGroupsMap.set(key, []);
         mealGroupsMap.get(key).push({ item, originalIdx });
@@ -4158,49 +4493,65 @@ ${planText}
       if (typeof syncLabFieldsFromProfile === 'function') syncLabFieldsFromProfile(p);
     }
 
-    // بانک جامع مواد غذایی ورزشی و ایرانی (مقادیر بر اساس هر ۱۰۰ گرم یا ۱ واحد)
-    const FOOD_DB = [
-      { id: 'chicken_breast', name: 'سینه مرغ پخته / گریل', unit: 'گرم', base: 100, kcal: 165, p: 31, c: 0, f: 3.6 },
-      { id: 'turkey_breast', name: 'سینه بوقلمون پخته', unit: 'گرم', base: 100, kcal: 147, p: 30, c: 0, f: 2.1 },
-      { id: 'beef_lean', name: 'گوشت گوساله کم‌چرب / فیله', unit: 'گرم', base: 100, kcal: 187, p: 27, c: 0, f: 8 },
-      { id: 'salmon', name: 'ماهی سالمون پخته', unit: 'گرم', base: 100, kcal: 206, p: 22, c: 0, f: 12 },
-      { id: 'tuna_water', name: 'تن ماهی در آب‌نمک (بدون روغن)', unit: 'گرم', base: 100, kcal: 116, p: 26, c: 0, f: 1 },
-      { id: 'shrimp', name: 'میگو پخته', unit: 'گرم', base: 100, kcal: 99, p: 24, c: 0.2, f: 0.3 },
-      { id: 'egg_whole', name: 'تخم‌مرغ کامل (متوسط)', unit: 'عدد', base: 1, kcal: 72, p: 6.3, c: 0.4, f: 4.8 },
-      { id: 'egg_white', name: 'سفیده تخم‌مرغ', unit: 'عدد', base: 1, kcal: 17, p: 3.6, c: 0.2, f: 0.1 },
-      { id: 'whey_scoop', name: 'پروتئین وی (۱ اسکوپ ۳۰ گرمی)', unit: 'اسکوپ', base: 1, kcal: 120, p: 24, c: 3, f: 1.5 },
-      { id: 'greek_yogurt', name: 'ماست یونانی کم‌چرب', unit: 'گرم', base: 100, kcal: 73, p: 10, c: 3.6, f: 1.9 },
-      { id: 'cottage_cheese', name: 'پنیر کاتیج / پنیر کم‌چرب', unit: 'گرم', base: 100, kcal: 98, p: 11, c: 3.4, f: 4.3 },
-      { id: 'milk_lowfat', name: 'شیر کم‌چرب', unit: 'میلی‌لیتر', base: 100, kcal: 42, p: 3.4, c: 5, f: 1 },
-      { id: 'white_rice', name: 'برنج سفید پخته (کته/آبکش بدون روغن)', unit: 'گرم', base: 100, kcal: 130, p: 2.7, c: 28, f: 0.3 },
-      { id: 'brown_rice', name: 'برنج قهوه‌ای پخته', unit: 'گرم', base: 100, kcal: 112, p: 2.6, c: 23.5, f: 0.9 },
-      { id: 'oats', name: 'جو دوسر پرک خشک', unit: 'گرم', base: 100, kcal: 389, p: 16.9, c: 66.3, f: 6.9 },
-      { id: 'potato_boiled', name: 'سیب‌زمینی آب‌پز / تنوری', unit: 'گرم', base: 100, kcal: 87, p: 1.9, c: 20, f: 0.1 },
-      { id: 'sweet_potato', name: 'سیب‌زمینی شیرین پخته', unit: 'گرم', base: 100, kcal: 90, p: 2, c: 21, f: 0.1 },
-      { id: 'pasta_cooked', name: 'ماکارونی / پاستا پخته', unit: 'گرم', base: 100, kcal: 131, p: 5, c: 25, f: 1.1 },
-      { id: 'quinoa', name: 'کینوا پخته (بدون گلوتن)', unit: 'گرم', base: 100, kcal: 120, p: 4.4, c: 21.3, f: 1.9 },
-      { id: 'sangak', name: 'نان سنگک سبوس‌دار', unit: 'گرم', base: 100, kcal: 255, p: 8.5, c: 51, f: 1.5 },
-      { id: 'toast_whole', name: 'نان تست جو / سبوس‌دار', unit: 'برش', base: 1, kcal: 80, p: 4, c: 14, f: 1 },
-      { id: 'lentils', name: 'عدس پخته', unit: 'گرم', base: 100, kcal: 116, p: 9, c: 20, f: 0.4 },
-      { id: 'chickpeas', name: 'نخود پخته', unit: 'گرم', base: 100, kcal: 164, p: 8.9, c: 27.4, f: 2.6 },
-      { id: 'banana', name: 'موز (متوسط)', unit: 'عدد', base: 1, kcal: 105, p: 1.3, c: 27, f: 0.4 },
-      { id: 'apple', name: 'سیب (متوسط)', unit: 'عدد', base: 1, kcal: 95, p: 0.5, c: 25, f: 0.3 },
-      { id: 'dates', name: 'خرما', unit: 'عدد', base: 1, kcal: 23, p: 0.2, c: 6, f: 0 },
-      { id: 'olive_oil', name: 'روغن زیتون فرابکر', unit: 'قاشق غذاخوری', base: 1, kcal: 119, p: 0, c: 0, f: 13.5 },
-      { id: 'peanut_butter', name: 'کره بادام‌زمینی طبیعی', unit: 'گرم', base: 100, kcal: 588, p: 25, c: 20, f: 50 },
-      { id: 'almonds', name: 'بادام درختی خام', unit: 'گرم', base: 100, kcal: 579, p: 21, c: 22, f: 50 },
-      { id: 'walnuts', name: 'گردو مغز', unit: 'گرم', base: 100, kcal: 654, p: 15, c: 14, f: 65 },
-      { id: 'avocado', name: 'آووکادو', unit: 'گرم', base: 100, kcal: 160, p: 2, c: 8.5, f: 14.7 },
-      { id: 'broccoli', name: 'کلم بروکلی پخته', unit: 'گرم', base: 100, kcal: 35, p: 2.4, c: 7.2, f: 0.4 },
-      { id: 'salad_mix', name: 'سالاد فصل (کاهو، خیار، گوجه)', unit: 'گرم', base: 100, kcal: 20, p: 1, c: 4, f: 0.2 }
+    // بانک جامع ۴۰۰+ ماده غذایی ورزشی و ایرانی (مقادیر بر اساس هر ۱۰۰ گرم یا ۱ واحد)
+    const FOOD_CATEGORIES = [
+      { id: 'all', label: 'همه دسته‌ها' },
+      { id: 'protein', label: 'پروتئین و گوشت' },
+      { id: 'iranian', label: 'غذاهای ایرانی' },
+      { id: 'carbs', label: 'برنج، نان و غلات' },
+      { id: 'dairy', label: 'لبنیات' },
+      { id: 'fruits', label: 'میوه‌ها و خشکبار' },
+      { id: 'vegetables', label: 'سبزیجات و سالاد' },
+      { id: 'legumes', label: 'حبوبات و جوانه' },
+      { id: 'fats', label: 'مغزها و روغن‌ها' },
+      { id: 'breakfast_snacks', label: 'صبحانه و میان‌وعده' },
+      { id: 'drinks', label: 'نوشیدنی‌ها' }
     ];
 
+    const FOOD_DB = [{"id": "chicken_breast", "cat": "protein", "name": "سینه مرغ پخته / گریل", "unit": "گرم", "base": 100, "kcal": 165, "p": 31, "c": 0, "f": 3.6}, {"id": "chicken_breast_raw", "cat": "protein", "name": "سینه مرغ خام (بدون پوست)", "unit": "گرم", "base": 100, "kcal": 120, "p": 22.5, "c": 0, "f": 2.6}, {"id": "chicken_breast_boiled", "cat": "protein", "name": "سینه مرغ آب‌پز", "unit": "گرم", "base": 100, "kcal": 158, "p": 30, "c": 0, "f": 3.2}, {"id": "chicken_fillet", "cat": "protein", "name": "فیله مرغ گریل", "unit": "گرم", "base": 100, "kcal": 150, "p": 29, "c": 0, "f": 2.5}, {"id": "chicken_thigh_skinless", "cat": "protein", "name": "ران مرغ پخته بدون پوست", "unit": "گرم", "base": 100, "kcal": 195, "p": 25, "c": 0, "f": 10}, {"id": "chicken_thigh_skin", "cat": "protein", "name": "ران مرغ پخته با پوست", "unit": "گرم", "base": 100, "kcal": 232, "p": 24, "c": 0, "f": 14.5}, {"id": "chicken_wing", "cat": "protein", "name": "بال و کتف مرغ کبابی", "unit": "گرم", "base": 100, "kcal": 245, "p": 23, "c": 0, "f": 16}, {"id": "chicken_liver", "cat": "protein", "name": "جگر مرغ پخته", "unit": "گرم", "base": 100, "kcal": 167, "p": 24.5, "c": 0.9, "f": 6.5}, {"id": "chicken_heart", "cat": "protein", "name": "دل مرغ پخته", "unit": "گرم", "base": 100, "kcal": 185, "p": 26, "c": 0.1, "f": 8}, {"id": "chicken_gizzard", "cat": "protein", "name": "سنگدان مرغ پخته", "unit": "گرم", "base": 100, "kcal": 154, "p": 30, "c": 0, "f": 2.7}, {"id": "turkey_breast", "cat": "protein", "name": "سینه بوقلمون پخته", "unit": "گرم", "base": 100, "kcal": 147, "p": 30, "c": 0, "f": 2.1}, {"id": "turkey_thigh", "cat": "protein", "name": "ران بوقلمون پخته", "unit": "گرم", "base": 100, "kcal": 187, "p": 28, "c": 0, "f": 7.2}, {"id": "turkey_ground", "cat": "protein", "name": "گوشت چرخ‌کرده بوقلمون کم‌چرب", "unit": "گرم", "base": 100, "kcal": 170, "p": 27, "c": 0, "f": 6.5}, {"id": "quail_meat", "cat": "protein", "name": "گوشت بلدرچین پخته", "unit": "گرم", "base": 100, "kcal": 192, "p": 25, "c": 0, "f": 9.5}, {"id": "ostrich_meat", "cat": "protein", "name": "گوشت شترمرغ کبابی", "unit": "گرم", "base": 100, "kcal": 145, "p": 27, "c": 0, "f": 3.5}, {"id": "duck_meat", "cat": "protein", "name": "گوشت اردک بدون پوست پخته", "unit": "گرم", "base": 100, "kcal": 201, "p": 23.5, "c": 0, "f": 11.2}, {"id": "partridge_meat", "cat": "protein", "name": "گوشت کبک پخته", "unit": "گرم", "base": 100, "kcal": 180, "p": 26, "c": 0, "f": 7.5}, {"id": "beef_lean", "cat": "protein", "name": "گوشت گوساله کم‌چرب / فیله", "unit": "گرم", "base": 100, "kcal": 187, "p": 27, "c": 0, "f": 8}, {"id": "beef_sirloin", "cat": "protein", "name": "راسته گوساله کبابی", "unit": "گرم", "base": 100, "kcal": 201, "p": 28, "c": 0, "f": 9.2}, {"id": "beef_shank", "cat": "protein", "name": "ماهیچه گوساله پخته", "unit": "گرم", "base": 100, "kcal": 195, "p": 29, "c": 0, "f": 8.1}, {"id": "beef_chuck", "cat": "protein", "name": "سردست گوساله پخته", "unit": "گرم", "base": 100, "kcal": 215, "p": 26, "c": 0, "f": 11.5}, {"id": "beef_ground_95", "cat": "protein", "name": "گوشت چرخ‌کرده گوساله کم‌چرب (۹۵٪)", "unit": "گرم", "base": 100, "kcal": 171, "p": 26, "c": 0, "f": 6.5}, {"id": "beef_ground_85", "cat": "protein", "name": "گوشت چرخ‌کرده گوساله معمولی (۸۵٪)", "unit": "گرم", "base": 100, "kcal": 250, "p": 25.5, "c": 0, "f": 15.5}, {"id": "beef_liver", "cat": "protein", "name": "جگر گوساله کبابی", "unit": "گرم", "base": 100, "kcal": 175, "p": 26.5, "c": 5.1, "f": 4.7}, {"id": "lamb_lean", "cat": "protein", "name": "گوشت گوسفندی کم‌چرب پخته", "unit": "گرم", "base": 100, "kcal": 235, "p": 25.5, "c": 0, "f": 14}, {"id": "lamb_shank", "cat": "protein", "name": "ماهیچه گوسفندی پخته", "unit": "گرم", "base": 100, "kcal": 242, "p": 26, "c": 0, "f": 14.5}, {"id": "lamb_fillet", "cat": "protein", "name": "فیله گوسفندی کبابی", "unit": "گرم", "base": 100, "kcal": 218, "p": 27, "c": 0, "f": 11.5}, {"id": "lamb_rib", "cat": "protein", "name": "شیشلیک / دنده گوسفندی", "unit": "گرم", "base": 100, "kcal": 295, "p": 23, "c": 0, "f": 22}, {"id": "lamb_liver", "cat": "protein", "name": "جگر گوسفندی کبابی", "unit": "گرم", "base": 100, "kcal": 190, "p": 25, "c": 2.5, "f": 8.5}, {"id": "lamb_heart", "cat": "protein", "name": "دل گوسفندی کبابی", "unit": "گرم", "base": 100, "kcal": 185, "p": 25, "c": 0.5, "f": 8.8}, {"id": "lamb_tongue", "cat": "protein", "name": "زبان گوسفندی پخته", "unit": "گرم", "base": 100, "kcal": 275, "p": 21.5, "c": 0, "f": 20.5}, {"id": "kale_pache_meat", "cat": "protein", "name": "گوشت کله‌پاچه (بناگوش/پاچه)", "unit": "گرم", "base": 100, "kcal": 290, "p": 22, "c": 0, "f": 22}, {"id": "camel_meat", "cat": "protein", "name": "گوشت شتر پخته", "unit": "گرم", "base": 100, "kcal": 168, "p": 26, "c": 0, "f": 6.2}, {"id": "salmon", "cat": "protein", "name": "ماهی سالمون پخته", "unit": "گرم", "base": 100, "kcal": 206, "p": 22, "c": 0, "f": 12}, {"id": "trout", "cat": "protein", "name": "ماهی قزل‌آلا کبابی / تنوری", "unit": "گرم", "base": 100, "kcal": 168, "p": 24, "c": 0, "f": 7.2}, {"id": "caspian_whitefish", "cat": "protein", "name": "ماهی سفید شمال کبابی / تنوری", "unit": "گرم", "base": 100, "kcal": 155, "p": 23.5, "c": 0, "f": 6.2}, {"id": "pomfret", "cat": "protein", "name": "ماهی حلوا سفید پخته", "unit": "گرم", "base": 100, "kcal": 148, "p": 22, "c": 0, "f": 6}, {"id": "kingfish", "cat": "protein", "name": "ماهی شیر کبابی / تنوری", "unit": "گرم", "base": 100, "kcal": 142, "p": 23, "c": 0, "f": 5}, {"id": "shoorideh", "cat": "protein", "name": "ماهی شوریده پخته", "unit": "گرم", "base": 100, "kcal": 130, "p": 22, "c": 0, "f": 4.2}, {"id": "carp", "cat": "protein", "name": "ماهی کپور پخته", "unit": "گرم", "base": 100, "kcal": 162, "p": 22.8, "c": 0, "f": 7.1}, {"id": "tilapia", "cat": "protein", "name": "ماهی تیلاپیا پخته", "unit": "گرم", "base": 100, "kcal": 128, "p": 26, "c": 0, "f": 2.7}, {"id": "fresh_tuna", "cat": "protein", "name": "ماهی تن تازه کبابی", "unit": "گرم", "base": 100, "kcal": 132, "p": 28, "c": 0, "f": 1.3}, {"id": "sardine", "cat": "protein", "name": "ماهی ساردین پخته", "unit": "گرم", "base": 100, "kcal": 208, "p": 24.6, "c": 0, "f": 11.4}, {"id": "kilka", "cat": "protein", "name": "ماهی کیلکا پخته", "unit": "گرم", "base": 100, "kcal": 165, "p": 21, "c": 0, "f": 8.5}, {"id": "mackerel", "cat": "protein", "name": "ماهی خال‌مخالی پخته", "unit": "گرم", "base": 100, "kcal": 220, "p": 23.8, "c": 0, "f": 13.8}, {"id": "hamour", "cat": "protein", "name": "ماهی هامور پخته", "unit": "گرم", "base": 100, "kcal": 118, "p": 24.8, "c": 0, "f": 1.3}, {"id": "ghobad", "cat": "protein", "name": "ماهی قباد کبابی", "unit": "گرم", "base": 100, "kcal": 138, "p": 23, "c": 0, "f": 4.8}, {"id": "shrimp", "cat": "protein", "name": "میگو پخته / کبابی", "unit": "گرم", "base": 100, "kcal": 99, "p": 24, "c": 0.2, "f": 0.3}, {"id": "tuna_water", "cat": "protein", "name": "تن ماهی در آب‌نمک (بدون روغن)", "unit": "گرم", "base": 100, "kcal": 116, "p": 26, "c": 0, "f": 1}, {"id": "tuna_olive", "cat": "protein", "name": "تن ماهی در روغن زیتون (صاف‌شده)", "unit": "گرم", "base": 100, "kcal": 185, "p": 25, "c": 0, "f": 9}, {"id": "tuna_oil", "cat": "protein", "name": "تن ماهی در روغن گیاهی (صاف‌شده)", "unit": "گرم", "base": 100, "kcal": 198, "p": 24.5, "c": 0, "f": 10.5}, {"id": "caviar", "cat": "protein", "name": "خاویار", "unit": "گرم", "base": 100, "kcal": 264, "p": 24.6, "c": 4, "f": 17.9}, {"id": "egg_whole", "cat": "protein", "name": "تخم‌مرغ کامل (متوسط)", "unit": "عدد", "base": 1, "kcal": 72, "p": 6.3, "c": 0.4, "f": 4.8}, {"id": "egg_large", "cat": "protein", "name": "تخم‌مرغ کامل درشت", "unit": "عدد", "base": 1, "kcal": 80, "p": 7, "c": 0.5, "f": 5.3}, {"id": "egg_white", "cat": "protein", "name": "سفیده تخم‌مرغ", "unit": "عدد", "base": 1, "kcal": 17, "p": 3.6, "c": 0.2, "f": 0.1}, {"id": "egg_yolk", "cat": "protein", "name": "زرده تخم‌مرغ", "unit": "عدد", "base": 1, "kcal": 55, "p": 2.7, "c": 0.6, "f": 4.5}, {"id": "quail_egg", "cat": "protein", "name": "تخم بلدرچین", "unit": "عدد", "base": 1, "kcal": 14, "p": 1.2, "c": 0.1, "f": 1}, {"id": "duck_egg", "cat": "protein", "name": "تخم اردک", "unit": "عدد", "base": 1, "kcal": 130, "p": 9, "c": 1, "f": 9.6}, {"id": "whey_scoop", "cat": "protein", "name": "پروتئین وی (۱ اسکوپ ۳۰ گرمی)", "unit": "اسکوپ", "base": 1, "kcal": 120, "p": 24, "c": 3, "f": 1.5}, {"id": "whey_iso_scoop", "cat": "protein", "name": "پروتئین وی ایزوله (۱ اسکوپ ۳۰ گرمی)", "unit": "اسکوپ", "base": 1, "kcal": 110, "p": 26, "c": 1, "f": 0.5}, {"id": "casein_scoop", "cat": "protein", "name": "پروتئین کازئین (۱ اسکوپ ۳۰ گرمی)", "unit": "اسکوپ", "base": 1, "kcal": 118, "p": 24, "c": 3.5, "f": 1}, {"id": "beef_pro_scoop", "cat": "protein", "name": "پروتئین بیف ایزوله (۱ اسکوپ)", "unit": "اسکوپ", "base": 1, "kcal": 115, "p": 25, "c": 2, "f": 0.5}, {"id": "tofu", "cat": "protein", "name": "توفو سفت (پنیر سویا)", "unit": "گرم", "base": 100, "kcal": 144, "p": 15.8, "c": 2.8, "f": 8.7}, {"id": "soy_tvp", "cat": "protein", "name": "سویا بافت‌دار پخته (آبکش‌شده)", "unit": "گرم", "base": 100, "kcal": 125, "p": 17, "c": 10, "f": 0.8}, {"id": "tempeh", "cat": "protein", "name": "تمپه (سویا تخمیری)", "unit": "گرم", "base": 100, "kcal": 193, "p": 19, "c": 9.4, "f": 10.8}, {"id": "seitan", "cat": "protein", "name": "سیتان (پروتئین گندم)", "unit": "گرم", "base": 100, "kcal": 140, "p": 25, "c": 5, "f": 1.5}, {"id": "diet_chicken_ham", "cat": "protein", "name": "ژامبون سینه مرغ ۹۰٪ رژیمی", "unit": "گرم", "base": 100, "kcal": 135, "p": 20, "c": 3, "f": 4.5}, {"id": "homemade_burger", "cat": "protein", "name": "همبرگر خانگی ۹۵٪ گوشت کم‌چرب", "unit": "گرم", "base": 100, "kcal": 185, "p": 25, "c": 2, "f": 8.5}, {"id": "chicken_nugget_home", "cat": "protein", "name": "ناگت سینه مرغ تنوری خانگی", "unit": "گرم", "base": 100, "kcal": 195, "p": 23, "c": 10, "f": 6.5}, {"id": "joojeh_boneless", "cat": "iranian", "name": "جوجه‌کباب سینه بدون استخوان", "unit": "گرم", "base": 100, "kcal": 172, "p": 29, "c": 1, "f": 5.2}, {"id": "joojeh_bone", "cat": "iranian", "name": "جوجه‌کباب با استخوان", "unit": "گرم", "base": 100, "kcal": 205, "p": 25, "c": 1, "f": 11}, {"id": "joojeh_torsh", "cat": "iranian", "name": "جوجه‌کباب ترش شمالی", "unit": "گرم", "base": 100, "kcal": 215, "p": 26, "c": 4, "f": 10.5}, {"id": "kabab_barg", "cat": "iranian", "name": "کباب برگ راسته گوساله", "unit": "گرم", "base": 100, "kcal": 210, "p": 28, "c": 0.5, "f": 10.2}, {"id": "kabab_koobideh_lean", "cat": "iranian", "name": "کباب کوبیده خانگی کم‌چرب", "unit": "گرم", "base": 100, "kcal": 220, "p": 24, "c": 3, "f": 12}, {"id": "kabab_koobideh_rest", "cat": "iranian", "name": "کباب کوبیده رستورانی (هر سیخ ۱۰۰ گرم)", "unit": "گرم", "base": 100, "kcal": 285, "p": 20, "c": 4, "f": 21}, {"id": "kabab_chenjeh", "cat": "iranian", "name": "کباب چنجه گوسفندی", "unit": "گرم", "base": 100, "kcal": 238, "p": 26, "c": 0.5, "f": 14.5}, {"id": "kabab_bakhtiari", "cat": "iranian", "name": "کباب بختیاری (مرغ و گوشت)", "unit": "گرم", "base": 100, "kcal": 198, "p": 27.5, "c": 1, "f": 9}, {"id": "kabab_tabe_lean", "cat": "iranian", "name": "کباب تابه‌ای کم‌روغن خانگی", "unit": "گرم", "base": 100, "kcal": 205, "p": 24, "c": 4, "f": 10}, {"id": "kabab_torsh", "cat": "iranian", "name": "کباب ترش گیلانی", "unit": "گرم", "base": 100, "kcal": 265, "p": 24, "c": 5, "f": 16.5}, {"id": "kabab_lari", "cat": "iranian", "name": "کباب لاری", "unit": "گرم", "base": 100, "kcal": 215, "p": 26.5, "c": 2, "f": 11}, {"id": "kabab_mahi", "cat": "iranian", "name": "کباب ماهی قزل‌آلا/سفید", "unit": "گرم", "base": 100, "kcal": 175, "p": 24, "c": 1, "f": 8}, {"id": "ghormeh_lean", "cat": "iranian", "name": "خورشت قورمه‌سبزی کم‌روغن (بدون برنج)", "unit": "گرم", "base": 100, "kcal": 138, "p": 9.5, "c": 8.5, "f": 7.2}, {"id": "ghormeh_reg", "cat": "iranian", "name": "خورشت قورمه‌سبزی مجلسی (بدون برنج)", "unit": "گرم", "base": 100, "kcal": 195, "p": 9, "c": 8.5, "f": 13.5}, {"id": "gheimeh_lean", "cat": "iranian", "name": "خورشت قیمه کم‌روغن (بدون سیب‌زمینی سرخ‌شده)", "unit": "گرم", "base": 100, "kcal": 142, "p": 10.5, "c": 11, "f": 6.2}, {"id": "gheimeh_bademjan", "cat": "iranian", "name": "خورشت قیمه بادمجان", "unit": "گرم", "base": 100, "kcal": 178, "p": 9.5, "c": 12, "f": 10.2}, {"id": "khoresht_karafs", "cat": "iranian", "name": "خورشت کرفس کم‌روغن", "unit": "گرم", "base": 100, "kcal": 128, "p": 9.5, "c": 6.5, "f": 6.8}, {"id": "fesenjan_chicken", "cat": "iranian", "name": "خورشت فسنجان با سینه مرغ (کم‌روغن)", "unit": "گرم", "base": 100, "kcal": 235, "p": 11, "c": 14, "f": 15.5}, {"id": "fesenjan_meat", "cat": "iranian", "name": "خورشت فسنجان مجلسی با گوشت", "unit": "گرم", "base": 100, "kcal": 290, "p": 10.5, "c": 15, "f": 21.5}, {"id": "khoresht_bamieh", "cat": "iranian", "name": "خورشت بامیه کم‌روغن", "unit": "گرم", "base": 100, "kcal": 122, "p": 9, "c": 9, "f": 5.5}, {"id": "khoresht_bademjan", "cat": "iranian", "name": "خورشت بادمجان", "unit": "گرم", "base": 100, "kcal": 165, "p": 8.5, "c": 10, "f": 10}, {"id": "khoresht_aloo_esfenaj", "cat": "iranian", "name": "خورشت آلو اسفناج با مرغ", "unit": "گرم", "base": 100, "kcal": 135, "p": 11, "c": 12, "f": 4.8}, {"id": "khoresht_beh_aloo", "cat": "iranian", "name": "خورشت به آلو", "unit": "گرم", "base": 100, "kcal": 145, "p": 9, "c": 15, "f": 5.5}, {"id": "khoresht_kangar", "cat": "iranian", "name": "خورشت کنگر", "unit": "گرم", "base": 100, "kcal": 130, "p": 9.5, "c": 7.5, "f": 6.8}, {"id": "khoresht_rivas", "cat": "iranian", "name": "خورشت ریواس", "unit": "گرم", "base": 100, "kcal": 125, "p": 9, "c": 7, "f": 6.5}, {"id": "khoresht_lobia_sabz", "cat": "iranian", "name": "خورشت لوبیا سبز", "unit": "گرم", "base": 100, "kcal": 132, "p": 9.5, "c": 9.5, "f": 6}, {"id": "khoresht_havij", "cat": "iranian", "name": "خورشت هویج با مرغ", "unit": "گرم", "base": 100, "kcal": 140, "p": 11, "c": 13, "f": 4.8}, {"id": "khoresht_khalal", "cat": "iranian", "name": "خورشت خلال کرمانشاهی", "unit": "گرم", "base": 100, "kcal": 215, "p": 12, "c": 11, "f": 13.5}, {"id": "ghalieh_mahi", "cat": "iranian", "name": "قلیه‌ماهی جنوبی", "unit": "گرم", "base": 100, "kcal": 152, "p": 14.5, "c": 7.5, "f": 7}, {"id": "ghalieh_meygoo", "cat": "iranian", "name": "قلیه‌میگو جنوبی", "unit": "گرم", "base": 100, "kcal": 145, "p": 15.5, "c": 7.5, "f": 5.8}, {"id": "morgh_torsh", "cat": "iranian", "name": "مرغ ترش شمالی", "unit": "گرم", "base": 100, "kcal": 168, "p": 15, "c": 8, "f": 8.2}, {"id": "mirza_ghasemi", "cat": "iranian", "name": "میرزاقاسمی کم‌روغن", "unit": "گرم", "base": 100, "kcal": 115, "p": 4.5, "c": 9.5, "f": 6.5}, {"id": "kashk_bademjan_lean", "cat": "iranian", "name": "کشک بادمجان کم‌روغن", "unit": "گرم", "base": 100, "kcal": 145, "p": 7.5, "c": 12, "f": 7.2}, {"id": "halim_bademjan", "cat": "iranian", "name": "حلیم بادمجان", "unit": "گرم", "base": 100, "kcal": 185, "p": 10, "c": 14, "f": 10}, {"id": "yatimcheh", "cat": "iranian", "name": "یتیمچه کم‌روغن", "unit": "گرم", "base": 100, "kcal": 95, "p": 2.5, "c": 13, "f": 3.8}, {"id": "zereshk_polow", "cat": "iranian", "name": "زرشک‌پلو (فقط برنج و زرشک)", "unit": "گرم", "base": 100, "kcal": 158, "p": 3, "c": 31, "f": 2.5}, {"id": "baghali_polow", "cat": "iranian", "name": "باقالی‌پلو (فقط برنج و باقالی)", "unit": "گرم", "base": 100, "kcal": 152, "p": 4.5, "c": 29, "f": 2.2}, {"id": "adas_polow", "cat": "iranian", "name": "عدس‌پلو با گوشت کم‌چرب", "unit": "گرم", "base": 100, "kcal": 168, "p": 8.5, "c": 27, "f": 2.8}, {"id": "lobia_polow", "cat": "iranian", "name": "لوبیاپلو با گوشت کم‌چرب", "unit": "گرم", "base": 100, "kcal": 165, "p": 8, "c": 26, "f": 3.2}, {"id": "estanboli_polow", "cat": "iranian", "name": "استانبولی پلو با سیب‌زمینی و گوشت", "unit": "گرم", "base": 100, "kcal": 162, "p": 7, "c": 27, "f": 3}, {"id": "sabzi_polow", "cat": "iranian", "name": "سبزی‌پلو کم‌روغن", "unit": "گرم", "base": 100, "kcal": 145, "p": 3.2, "c": 28, "f": 2}, {"id": "shevid_polow", "cat": "iranian", "name": "شویدپلو کم‌روغن", "unit": "گرم", "base": 100, "kcal": 146, "p": 3, "c": 28.5, "f": 2}, {"id": "albaloo_polow", "cat": "iranian", "name": "آلبالوپلو با مرغ", "unit": "گرم", "base": 100, "kcal": 185, "p": 8.5, "c": 31, "f": 3.2}, {"id": "tahchin_morgh", "cat": "iranian", "name": "ته‌چین مرغ کم‌روغن", "unit": "گرم", "base": 100, "kcal": 210, "p": 12.5, "c": 26, "f": 6.2}, {"id": "kalam_polow", "cat": "iranian", "name": "کلم‌پلو شیرازی", "unit": "گرم", "base": 100, "kcal": 172, "p": 8.5, "c": 26, "f": 3.8}, {"id": "mash_polow", "cat": "iranian", "name": "ماش‌پلو کم‌روغن", "unit": "گرم", "base": 100, "kcal": 156, "p": 6.5, "c": 28, "f": 2}, {"id": "dampokhtak", "cat": "iranian", "name": "دمپختک باقالی", "unit": "گرم", "base": 100, "kcal": 162, "p": 5.5, "c": 29, "f": 2.8}, {"id": "dami_gojeh", "cat": "iranian", "name": "دمی گوجه‌فرنگی", "unit": "گرم", "base": 100, "kcal": 142, "p": 3, "c": 27.5, "f": 2.2}, {"id": "reshteh_polow", "cat": "iranian", "name": "رشته‌پلو", "unit": "گرم", "base": 100, "kcal": 175, "p": 4.5, "c": 32, "f": 3}, {"id": "havij_polow", "cat": "iranian", "name": "هویج‌پلو با مرغ", "unit": "گرم", "base": 100, "kcal": 178, "p": 9.5, "c": 28, "f": 3}, {"id": "ash_reshteh", "cat": "iranian", "name": "آش رشته (بدون پیازداغ زیاد)", "unit": "گرم", "base": 100, "kcal": 118, "p": 4.8, "c": 18, "f": 3}, {"id": "ash_jow", "cat": "iranian", "name": "آش جو رژیمی", "unit": "گرم", "base": 100, "kcal": 98, "p": 4.5, "c": 16, "f": 1.8}, {"id": "ash_sholeh", "cat": "iranian", "name": "آش شله‌قلمکار", "unit": "گرم", "base": 100, "kcal": 152, "p": 9, "c": 17, "f": 5.2}, {"id": "ash_doogh", "cat": "iranian", "name": "آش دوغ اردبیلی", "unit": "گرم", "base": 100, "kcal": 92, "p": 4.2, "c": 13.5, "f": 2.2}, {"id": "ash_tarkhineh", "cat": "iranian", "name": "آش ترخینه", "unit": "گرم", "base": 100, "kcal": 105, "p": 4.5, "c": 16.5, "f": 2.4}, {"id": "soup_jow_chicken", "cat": "iranian", "name": "سوپ جو با سینه مرغ", "unit": "گرم", "base": 100, "kcal": 78, "p": 6.5, "c": 10, "f": 1.4}, {"id": "soup_vermicelli", "cat": "iranian", "name": "سوپ ورمیشل و مرغ", "unit": "گرم", "base": 100, "kcal": 72, "p": 5, "c": 10.5, "f": 1.2}, {"id": "soup_lentil", "cat": "iranian", "name": "سوپ عدس (عدسی رقیق)", "unit": "گرم", "base": 100, "kcal": 88, "p": 6, "c": 14, "f": 1}, {"id": "soup_veg", "cat": "iranian", "name": "سوپ سبزیجات رژیمی", "unit": "گرم", "base": 100, "kcal": 48, "p": 2, "c": 8.5, "f": 0.8}, {"id": "soup_mushroom", "cat": "iranian", "name": "سوپ قارچ و شیر کم‌چرب", "unit": "گرم", "base": 100, "kcal": 85, "p": 4.5, "c": 9.5, "f": 3.2}, {"id": "abgoosht_lean", "cat": "iranian", "name": "آبگوشت دیزی کم‌چرب", "unit": "گرم", "base": 100, "kcal": 148, "p": 11, "c": 14, "f": 5.5}, {"id": "abgoosht_trad", "cat": "iranian", "name": "آبگوشت سنتی پرچرب", "unit": "گرم", "base": 100, "kcal": 215, "p": 10.5, "c": 14, "f": 13}, {"id": "halim_turkey", "cat": "iranian", "name": "حلیم گندم با بوقلمون (بدون شکر و روغن)", "unit": "گرم", "base": 100, "kcal": 132, "p": 9.5, "c": 18, "f": 2.4}, {"id": "halim_meat", "cat": "iranian", "name": "حلیم گندم سنتی با گوشت", "unit": "گرم", "base": 100, "kcal": 165, "p": 9, "c": 20, "f": 5.5}, {"id": "adasi", "cat": "iranian", "name": "عدسی خانگی کم‌روغن", "unit": "گرم", "base": 100, "kcal": 118, "p": 7.8, "c": 18.5, "f": 1.4}, {"id": "khorak_lobia", "cat": "iranian", "name": "خوراک لوبیا چیتی با قارچ", "unit": "گرم", "base": 100, "kcal": 128, "p": 7.5, "c": 19, "f": 2.2}, {"id": "khorak_morgh_veg", "cat": "iranian", "name": "خوراک سینه مرغ و سبزیجات بخارپز", "unit": "گرم", "base": 100, "kcal": 132, "p": 21, "c": 6.5, "f": 2.4}, {"id": "khorak_morgh_mush", "cat": "iranian", "name": "خوراک سینه مرغ و قارچ کم‌روغن", "unit": "گرم", "base": 100, "kcal": 142, "p": 22, "c": 4.5, "f": 3.8}, {"id": "kuku_sabzi", "cat": "iranian", "name": "کوکو سبزی کم‌روغن (تنوری)", "unit": "گرم", "base": 100, "kcal": 155, "p": 8.5, "c": 8, "f": 9.8}, {"id": "kuku_sibzamini", "cat": "iranian", "name": "کوکو سیب‌زمینی کم‌روغن", "unit": "گرم", "base": 100, "kcal": 178, "p": 5.5, "c": 22, "f": 7.5}, {"id": "kotlet_lean", "cat": "iranian", "name": "کتلت گوشت کم‌روغن خانگی", "unit": "گرم", "base": 100, "kcal": 215, "p": 15.5, "c": 14, "f": 10.5}, {"id": "shami_kabab", "cat": "iranian", "name": "شامی کباب کم‌روغن", "unit": "گرم", "base": 100, "kcal": 225, "p": 17, "c": 13, "f": 11.5}, {"id": "dolmeh_barg", "cat": "iranian", "name": "دلمه برگ مو", "unit": "گرم", "base": 100, "kcal": 158, "p": 7, "c": 21, "f": 5.2}, {"id": "koofteh_tabrizi", "cat": "iranian", "name": "کوفته تبریزی", "unit": "گرم", "base": 100, "kcal": 195, "p": 13.5, "c": 16, "f": 8.5}, {"id": "olivieh_diet", "cat": "iranian", "name": "سالاد الویه رژیمی (با سینه مرغ و ماست)", "unit": "گرم", "base": 100, "kcal": 148, "p": 13.5, "c": 14, "f": 4.2}, {"id": "pasta_beef", "cat": "iranian", "name": "ماکارونی دمی با گوشت کم‌چرب", "unit": "گرم", "base": 100, "kcal": 172, "p": 10, "c": 25, "f": 3.6}, {"id": "pasta_soy", "cat": "iranian", "name": "ماکارونی دمی با سویا", "unit": "گرم", "base": 100, "kcal": 160, "p": 8.5, "c": 26, "f": 2.5}, {"id": "lasagna_home", "cat": "iranian", "name": "لازانیا خانگی کم‌چرب", "unit": "گرم", "base": 100, "kcal": 198, "p": 13, "c": 19, "f": 7.8}, {"id": "pizza_protein", "cat": "iranian", "name": "پیتزا پروتئینی مرغ و قارچ خانگی", "unit": "گرم", "base": 100, "kcal": 215, "p": 16, "c": 22, "f": 6.8}, {"id": "white_rice", "cat": "carbs", "name": "برنج سفید پخته (کته/آبکش بدون روغن)", "unit": "گرم", "base": 100, "kcal": 130, "p": 2.7, "c": 28, "f": 0.3}, {"id": "white_rice_oil", "cat": "carbs", "name": "برنج سفید پخته با روغن معمولی", "unit": "گرم", "base": 100, "kcal": 165, "p": 2.6, "c": 28, "f": 4.5}, {"id": "brown_rice", "cat": "carbs", "name": "برنج قهوه‌ای پخته", "unit": "گرم", "base": 100, "kcal": 112, "p": 2.6, "c": 23.5, "f": 0.9}, {"id": "basmati_rice", "cat": "carbs", "name": "برنج باسماتی پخته", "unit": "گرم", "base": 100, "kcal": 121, "p": 3.5, "c": 25.2, "f": 0.4}, {"id": "wild_rice", "cat": "carbs", "name": "برنج وحشی پخته", "unit": "گرم", "base": 100, "kcal": 101, "p": 4, "c": 21.3, "f": 0.3}, {"id": "bulgur_cooked", "cat": "carbs", "name": "بلغور گندم پخته", "unit": "گرم", "base": 100, "kcal": 83, "p": 3.1, "c": 18.6, "f": 0.2}, {"id": "barley_cooked", "cat": "carbs", "name": "بلغور جو / جو پوست‌کنده پخته", "unit": "گرم", "base": 100, "kcal": 123, "p": 2.3, "c": 28.2, "f": 0.4}, {"id": "oats", "cat": "carbs", "name": "جو دوسر پرک خشک", "unit": "گرم", "base": 100, "kcal": 389, "p": 16.9, "c": 66.3, "f": 6.9}, {"id": "oats_cooked", "cat": "carbs", "name": "جو دوسر پخته با آب", "unit": "گرم", "base": 100, "kcal": 71, "p": 2.5, "c": 12, "f": 1.5}, {"id": "oat_bran", "cat": "carbs", "name": "سبوس جو دوسر", "unit": "گرم", "base": 100, "kcal": 246, "p": 17.3, "c": 66.2, "f": 7}, {"id": "wheat_bran", "cat": "carbs", "name": "سبوس گندم", "unit": "گرم", "base": 100, "kcal": 216, "p": 15.6, "c": 64.5, "f": 4.3}, {"id": "quinoa", "cat": "carbs", "name": "کینوا پخته (بدون گلوتن)", "unit": "گرم", "base": 100, "kcal": 120, "p": 4.4, "c": 21.3, "f": 1.9}, {"id": "couscous", "cat": "carbs", "name": "کوسکوس پخته", "unit": "گرم", "base": 100, "kcal": 112, "p": 3.8, "c": 23.2, "f": 0.2}, {"id": "millet_cooked", "cat": "carbs", "name": "ارزن پخته (بدون گلوتن)", "unit": "گرم", "base": 100, "kcal": 119, "p": 3.5, "c": 23.7, "f": 1}, {"id": "buckwheat", "cat": "carbs", "name": "گندم سیاه / باکویت پخته (بدون گلوتن)", "unit": "گرم", "base": 100, "kcal": 92, "p": 3.4, "c": 20, "f": 0.6}, {"id": "corn_boiled", "cat": "carbs", "name": "ذرت پخته / بلال", "unit": "گرم", "base": 100, "kcal": 96, "p": 3.4, "c": 21, "f": 1.5}, {"id": "rice_flour", "cat": "carbs", "name": "آرد برنج (بدون گلوتن)", "unit": "گرم", "base": 100, "kcal": 366, "p": 6, "c": 80, "f": 1.4}, {"id": "oat_flour", "cat": "carbs", "name": "آرد جو دوسر", "unit": "گرم", "base": 100, "kcal": 404, "p": 14.7, "c": 65.7, "f": 9.1}, {"id": "whole_wheat_flour", "cat": "carbs", "name": "آرد گندم کامل سبوس‌دار", "unit": "گرم", "base": 100, "kcal": 340, "p": 13.2, "c": 72, "f": 2.5}, {"id": "chickpea_flour", "cat": "carbs", "name": "آرد نخودچی (بدون گلوتن)", "unit": "گرم", "base": 100, "kcal": 387, "p": 22.4, "c": 57.8, "f": 6.7}, {"id": "cornstarch", "cat": "carbs", "name": "نشاسته ذرت", "unit": "گرم", "base": 100, "kcal": 381, "p": 0.3, "c": 91.3, "f": 0.1}, {"id": "sangak", "cat": "carbs", "name": "نان سنگک سبوس‌دار", "unit": "گرم", "base": 100, "kcal": 255, "p": 8.5, "c": 51, "f": 1.5}, {"id": "barbari", "cat": "carbs", "name": "نان بربری", "unit": "گرم", "base": 100, "kcal": 268, "p": 8.8, "c": 54, "f": 1.6}, {"id": "taftoon", "cat": "carbs", "name": "نان تافتون", "unit": "گرم", "base": 100, "kcal": 272, "p": 9, "c": 55, "f": 1.4}, {"id": "lavash", "cat": "carbs", "name": "نان لواش", "unit": "گرم", "base": 100, "kcal": 278, "p": 9.2, "c": 56.5, "f": 1.2}, {"id": "barley_bread", "cat": "carbs", "name": "نان جو رژیمی سبوس‌دار", "unit": "گرم", "base": 100, "kcal": 238, "p": 9.5, "c": 46, "f": 1.8}, {"id": "dry_barley_bread", "cat": "carbs", "name": "نان جو خشک", "unit": "گرم", "base": 100, "kcal": 345, "p": 12, "c": 68, "f": 2.5}, {"id": "toast_whole", "cat": "carbs", "name": "نان تست جو / سبوس‌دار", "unit": "برش", "base": 1, "kcal": 80, "p": 4, "c": 14, "f": 1}, {"id": "toast_white", "cat": "carbs", "name": "نان تست سفید", "unit": "برش", "base": 1, "kcal": 75, "p": 2.5, "c": 14, "f": 1}, {"id": "toast_protein", "cat": "carbs", "name": "نان تست پروتئینی", "unit": "برش", "base": 1, "kcal": 95, "p": 8.5, "c": 9, "f": 2.5}, {"id": "rye_bread", "cat": "carbs", "name": "نان چاودار", "unit": "گرم", "base": 100, "kcal": 259, "p": 8.5, "c": 48.3, "f": 3.3}, {"id": "pita_bread", "cat": "carbs", "name": "نان پیتا سبوس‌دار", "unit": "گرم", "base": 100, "kcal": 262, "p": 9.8, "c": 55, "f": 1.7}, {"id": "baguette", "cat": "carbs", "name": "نان باگت فرانسوی", "unit": "گرم", "base": 100, "kcal": 272, "p": 9, "c": 55, "f": 1.6}, {"id": "burger_bun", "cat": "carbs", "name": "نان همبرگر", "unit": "عدد", "base": 1, "kcal": 150, "p": 5, "c": 28, "f": 2}, {"id": "gf_corn_bread", "cat": "carbs", "name": "نان ذرت بدون گلوتن", "unit": "گرم", "base": 100, "kcal": 250, "p": 5.5, "c": 50, "f": 3}, {"id": "gf_rice_bread", "cat": "carbs", "name": "نان برنجی بدون گلوتن", "unit": "گرم", "base": 100, "kcal": 245, "p": 4.5, "c": 51, "f": 2.2}, {"id": "rice_cake", "cat": "carbs", "name": "کیک برنجی / رایس کیک ساده (بدون گلوتن)", "unit": "عدد", "base": 1, "kcal": 35, "p": 0.7, "c": 7.3, "f": 0.3}, {"id": "rice_cake_choco", "cat": "carbs", "name": "رایس کیک با روکش شکلات تلخ", "unit": "عدد", "base": 1, "kcal": 82, "p": 1.4, "c": 13, "f": 2.8}, {"id": "rusk_toast", "cat": "carbs", "name": "نان سوخاری رژیمی", "unit": "عدد", "base": 1, "kcal": 40, "p": 1.2, "c": 7.5, "f": 0.5}, {"id": "potato_boiled", "cat": "carbs", "name": "سیب‌زمینی آب‌پز / تنوری", "unit": "گرم", "base": 100, "kcal": 87, "p": 1.9, "c": 20, "f": 0.1}, {"id": "potato_baked_skin", "cat": "carbs", "name": "سیب‌زمینی تنوری با پوست", "unit": "گرم", "base": 100, "kcal": 93, "p": 2.5, "c": 21.2, "f": 0.1}, {"id": "potato_mashed", "cat": "carbs", "name": "پوره سیب‌زمینی با شیر کم‌چرب", "unit": "گرم", "base": 100, "kcal": 98, "p": 2.4, "c": 18.5, "f": 1.8}, {"id": "potato_fries", "cat": "carbs", "name": "سیب‌زمینی سرخ‌کرده", "unit": "گرم", "base": 100, "kcal": 312, "p": 3.4, "c": 41, "f": 15}, {"id": "sweet_potato", "cat": "carbs", "name": "سیب‌زمینی شیرین پخته", "unit": "گرم", "base": 100, "kcal": 90, "p": 2, "c": 21, "f": 0.1}, {"id": "pasta_cooked", "cat": "carbs", "name": "ماکارونی / پاستا پخته", "unit": "گرم", "base": 100, "kcal": 131, "p": 5, "c": 25, "f": 1.1}, {"id": "pasta_whole", "cat": "carbs", "name": "پاستا سبوس‌دار پخته", "unit": "گرم", "base": 100, "kcal": 124, "p": 5.3, "c": 26.5, "f": 0.5}, {"id": "pasta_penne", "cat": "carbs", "name": "پاستا پنه پخته", "unit": "گرم", "base": 100, "kcal": 131, "p": 5, "c": 25, "f": 1.1}, {"id": "rice_noodle", "cat": "carbs", "name": "نودل برنج پخته (بدون گلوتن)", "unit": "گرم", "base": 100, "kcal": 109, "p": 0.9, "c": 24.9, "f": 0.2}, {"id": "ash_noodle", "cat": "carbs", "name": "رشته آشی پخته", "unit": "گرم", "base": 100, "kcal": 135, "p": 4.5, "c": 27, "f": 0.8}, {"id": "milk_lowfat", "cat": "dairy", "name": "شیر کم‌چرب (۱.۵٪)", "unit": "میلی‌لیتر", "base": 100, "kcal": 46, "p": 3.4, "c": 4.8, "f": 1.5}, {"id": "milk_skim", "cat": "dairy", "name": "شیر بدون چربی (۰.۵٪)", "unit": "میلی‌لیتر", "base": 100, "kcal": 35, "p": 3.5, "c": 5, "f": 0.5}, {"id": "milk_whole", "cat": "dairy", "name": "شیر پرچرب (۳٪)", "unit": "میلی‌لیتر", "base": 100, "kcal": 61, "p": 3.2, "c": 4.8, "f": 3.2}, {"id": "milk_lactose_free", "cat": "dairy", "name": "شیر کم‌چرب بدون لاکتوز", "unit": "میلی‌لیتر", "base": 100, "kcal": 45, "p": 3.4, "c": 4.8, "f": 1.5}, {"id": "milk_kalleh_pro", "cat": "dairy", "name": "شیر پروتئینی کاله پرو (بدون لاکتوز)", "unit": "میلی‌لیتر", "base": 100, "kcal": 56, "p": 7.5, "c": 4.5, "f": 0.8}, {"id": "choco_milk_pro", "cat": "dairy", "name": "شیر کاکائو پروتئینی کاله پرو", "unit": "میلی‌لیتر", "base": 100, "kcal": 68, "p": 7.5, "c": 7.5, "f": 0.8}, {"id": "choco_milk_lowfat", "cat": "dairy", "name": "شیر کاکائو کم‌چرب", "unit": "میلی‌لیتر", "base": 100, "kcal": 76, "p": 3.3, "c": 12, "f": 1.5}, {"id": "almond_milk", "cat": "dairy", "name": "شیر بادام بدون شکر (گیاهی)", "unit": "میلی‌لیتر", "base": 100, "kcal": 15, "p": 0.6, "c": 0.5, "f": 1.2}, {"id": "soy_milk", "cat": "dairy", "name": "شیر سویا بدون شکر (گیاهی)", "unit": "میلی‌لیتر", "base": 100, "kcal": 33, "p": 3.3, "c": 1.2, "f": 1.8}, {"id": "oat_milk", "cat": "dairy", "name": "شیر جو دوسر بدون شکر (گیاهی)", "unit": "میلی‌لیتر", "base": 100, "kcal": 42, "p": 1, "c": 6.5, "f": 1.2}, {"id": "coconut_milk_drink", "cat": "dairy", "name": "شیر نارگیل نوشیدنی (گیاهی)", "unit": "میلی‌لیتر", "base": 100, "kcal": 22, "p": 0.2, "c": 1, "f": 2}, {"id": "greek_yogurt", "cat": "dairy", "name": "ماست یونانی کم‌چرب", "unit": "گرم", "base": 100, "kcal": 73, "p": 10, "c": 3.6, "f": 1.9}, {"id": "greek_yogurt_pro", "cat": "dairy", "name": "ماست ایسلندی / پرپروتئین کاله پرو", "unit": "گرم", "base": 100, "kcal": 66, "p": 11, "c": 3.8, "f": 0.5}, {"id": "yogurt_lowfat", "cat": "dairy", "name": "ماست معمولی کم‌چرب", "unit": "گرم", "base": 100, "kcal": 58, "p": 4.2, "c": 6, "f": 1.5}, {"id": "yogurt_whole", "cat": "dairy", "name": "ماست پرچرب", "unit": "گرم", "base": 100, "kcal": 78, "p": 3.8, "c": 5.5, "f": 4.5}, {"id": "yogurt_strained", "cat": "dairy", "name": "ماست چکیده کم‌چرب", "unit": "گرم", "base": 100, "kcal": 95, "p": 7.5, "c": 5, "f": 4.5}, {"id": "yogurt_probiotic", "cat": "dairy", "name": "ماست پروبیوتیک کم‌چرب", "unit": "گرم", "base": 100, "kcal": 60, "p": 4.4, "c": 5.8, "f": 1.5}, {"id": "yogurt_moosir", "cat": "dairy", "name": "ماست موسیر کم‌چرب", "unit": "گرم", "base": 100, "kcal": 88, "p": 6.2, "c": 5.5, "f": 4.2}, {"id": "mast_khiar", "cat": "dairy", "name": "ماست و خیار کم‌چرب", "unit": "گرم", "base": 100, "kcal": 48, "p": 3.2, "c": 5, "f": 1.2}, {"id": "yogurt_lactose_free", "cat": "dairy", "name": "ماست بدون لاکتوز", "unit": "گرم", "base": 100, "kcal": 62, "p": 4.5, "c": 5.5, "f": 1.8}, {"id": "doogh", "cat": "dairy", "name": "دوغ سنتی کم‌نمک", "unit": "میلی‌لیتر", "base": 100, "kcal": 24, "p": 1.6, "c": 2.2, "f": 0.8}, {"id": "kefir", "cat": "dairy", "name": "کفیر کم‌چرب", "unit": "میلی‌لیتر", "base": 100, "kcal": 44, "p": 3.3, "c": 4.5, "f": 1.2}, {"id": "kashk_liquid", "cat": "dairy", "name": "کشک پاستوریزه مایع", "unit": "گرم", "base": 100, "kcal": 118, "p": 14, "c": 5.5, "f": 4.2}, {"id": "kashk_dry", "cat": "dairy", "name": "کشک خشک سنتی", "unit": "گرم", "base": 100, "kcal": 345, "p": 48, "c": 16, "f": 8.5}, {"id": "cottage_cheese", "cat": "dairy", "name": "پنیر کاتیج / پنیر کم‌چرب", "unit": "گرم", "base": 100, "kcal": 98, "p": 11, "c": 3.4, "f": 4.3}, {"id": "iranian_white_cheese", "cat": "dairy", "name": "پنیر سفید ایرانی کم‌چرب (یواف)", "unit": "گرم", "base": 100, "kcal": 175, "p": 14, "c": 3.5, "f": 11.5}, {"id": "lighvan_cheese", "cat": "dairy", "name": "پنیر لیقوان", "unit": "گرم", "base": 100, "kcal": 265, "p": 17, "c": 2.5, "f": 21}, {"id": "feta_cheese", "cat": "dairy", "name": "پنیر فتا", "unit": "گرم", "base": 100, "kcal": 264, "p": 14.2, "c": 4.1, "f": 21.3}, {"id": "lactic_cheese", "cat": "dairy", "name": "پنیر لاکتیکی کم‌نمک", "unit": "گرم", "base": 100, "kcal": 210, "p": 15, "c": 3, "f": 15}, {"id": "mozzarella_lowfat", "cat": "dairy", "name": "پنیر موزارلا کم‌چرب", "unit": "گرم", "base": 100, "kcal": 254, "p": 24.3, "c": 2.8, "f": 15.9}, {"id": "cheddar_cheese", "cat": "dairy", "name": "پنیر چدار", "unit": "گرم", "base": 100, "kcal": 403, "p": 24.9, "c": 1.3, "f": 33.1}, {"id": "parmesan_cheese", "cat": "dairy", "name": "پنیر پارمسان", "unit": "گرم", "base": 100, "kcal": 431, "p": 38.5, "c": 4.1, "f": 28.6}, {"id": "gouda_cheese", "cat": "dairy", "name": "پنیر گودا", "unit": "گرم", "base": 100, "kcal": 356, "p": 24.9, "c": 2.2, "f": 27.4}, {"id": "halloumi_cheese", "cat": "dairy", "name": "پنیر هالومی کبابی", "unit": "گرم", "base": 100, "kcal": 321, "p": 22, "c": 2.2, "f": 25}, {"id": "ricotta_cheese", "cat": "dairy", "name": "پنیر ریکوتا کم‌چرب", "unit": "گرم", "base": 100, "kcal": 138, "p": 11.4, "c": 5.1, "f": 7.9}, {"id": "labneh_cheese", "cat": "dairy", "name": "پنیر لبنه کم‌چرب", "unit": "گرم", "base": 100, "kcal": 148, "p": 8.5, "c": 4.5, "f": 10.5}, {"id": "cream_cheese_light", "cat": "dairy", "name": "پنیر خامه‌ای کم‌چرب", "unit": "گرم", "base": 100, "kcal": 201, "p": 7.8, "c": 6.2, "f": 16.5}, {"id": "breakfast_cream", "cat": "dairy", "name": "خامه صبحانه", "unit": "گرم", "base": 100, "kcal": 292, "p": 2.5, "c": 3.2, "f": 30}, {"id": "sarshir", "cat": "dairy", "name": "سرشیر سنتی", "unit": "گرم", "base": 100, "kcal": 340, "p": 2.8, "c": 3, "f": 35}, {"id": "butter_animal", "cat": "dairy", "name": "کره حیوانی پاستوریزه", "unit": "گرم", "base": 100, "kcal": 717, "p": 0.9, "c": 0.1, "f": 81}, {"id": "banana", "cat": "fruits", "name": "موز (متوسط)", "unit": "عدد", "base": 1, "kcal": 105, "p": 1.3, "c": 27, "f": 0.4}, {"id": "banana_100g", "cat": "fruits", "name": "موز (وزنی)", "unit": "گرم", "base": 100, "kcal": 89, "p": 1.1, "c": 22.8, "f": 0.3}, {"id": "apple", "cat": "fruits", "name": "سیب (متوسط)", "unit": "عدد", "base": 1, "kcal": 95, "p": 0.5, "c": 25, "f": 0.3}, {"id": "green_apple", "cat": "fruits", "name": "سیب سبز (متوسط)", "unit": "عدد", "base": 1, "kcal": 85, "p": 0.5, "c": 22, "f": 0.2}, {"id": "orange", "cat": "fruits", "name": "پرتقال (متوسط)", "unit": "عدد", "base": 1, "kcal": 62, "p": 1.2, "c": 15.4, "f": 0.2}, {"id": "tangerine", "cat": "fruits", "name": "نارنگی (متوسط)", "unit": "عدد", "base": 1, "kcal": 47, "p": 0.7, "c": 11.7, "f": 0.3}, {"id": "sweet_lemon", "cat": "fruits", "name": "لیموشیرین (متوسط)", "unit": "عدد", "base": 1, "kcal": 45, "p": 0.8, "c": 11, "f": 0.2}, {"id": "lemon", "cat": "fruits", "name": "لیموترش تازه", "unit": "عدد", "base": 1, "kcal": 17, "p": 0.6, "c": 5.4, "f": 0.2}, {"id": "grapefruit", "cat": "fruits", "name": "گریپ‌فروت (نصف عدد)", "unit": "عدد", "base": 1, "kcal": 52, "p": 0.9, "c": 13.1, "f": 0.2}, {"id": "kiwi", "cat": "fruits", "name": "کیوی (متوسط)", "unit": "عدد", "base": 1, "kcal": 42, "p": 0.8, "c": 10.1, "f": 0.4}, {"id": "strawberry", "cat": "fruits", "name": "توت‌فرنگی تازه", "unit": "گرم", "base": 100, "kcal": 32, "p": 0.7, "c": 7.7, "f": 0.3}, {"id": "blueberry", "cat": "fruits", "name": "بلوبری تازه", "unit": "گرم", "base": 100, "kcal": 57, "p": 0.7, "c": 14.5, "f": 0.3}, {"id": "raspberry", "cat": "fruits", "name": "تمشک تازه", "unit": "گرم", "base": 100, "kcal": 52, "p": 1.2, "c": 11.9, "f": 0.7}, {"id": "mulberry_black", "cat": "fruits", "name": "شاتوت تازه", "unit": "گرم", "base": 100, "kcal": 43, "p": 1.4, "c": 9.8, "f": 0.4}, {"id": "mulberry_white", "cat": "fruits", "name": "توت سفید تازه", "unit": "گرم", "base": 100, "kcal": 45, "p": 1.5, "c": 10.2, "f": 0.4}, {"id": "pomegranate", "cat": "fruits", "name": "دانه انار تازه", "unit": "گرم", "base": 100, "kcal": 83, "p": 1.7, "c": 18.7, "f": 1.2}, {"id": "grapes", "cat": "fruits", "name": "انگور قرمز / سبز", "unit": "گرم", "base": 100, "kcal": 69, "p": 0.7, "c": 18.1, "f": 0.2}, {"id": "cherry", "cat": "fruits", "name": "گیلاس تازه", "unit": "گرم", "base": 100, "kcal": 63, "p": 1.1, "c": 16, "f": 0.2}, {"id": "sour_cherry", "cat": "fruits", "name": "آلبالو تازه", "unit": "گرم", "base": 100, "kcal": 50, "p": 1, "c": 12.2, "f": 0.3}, {"id": "peach", "cat": "fruits", "name": "هلو (متوسط)", "unit": "عدد", "base": 1, "kcal": 59, "p": 1.4, "c": 14.3, "f": 0.4}, {"id": "nectarine", "cat": "fruits", "name": "شلیل (متوسط)", "unit": "عدد", "base": 1, "kcal": 62, "p": 1.5, "c": 15, "f": 0.5}, {"id": "apricot", "cat": "fruits", "name": "زردآلو تازه", "unit": "گرم", "base": 100, "kcal": 48, "p": 1.4, "c": 11.1, "f": 0.4}, {"id": "plum", "cat": "fruits", "name": "آلو سیاه / زرد", "unit": "گرم", "base": 100, "kcal": 46, "p": 0.7, "c": 11.4, "f": 0.3}, {"id": "green_plum", "cat": "fruits", "name": "گوجه‌سبز", "unit": "گرم", "base": 100, "kcal": 41, "p": 0.8, "c": 9.5, "f": 0.2}, {"id": "pear", "cat": "fruits", "name": "گلابی (متوسط)", "unit": "عدد", "base": 1, "kcal": 101, "p": 0.6, "c": 27, "f": 0.2}, {"id": "watermelon", "cat": "fruits", "name": "هندوانه", "unit": "گرم", "base": 100, "kcal": 30, "p": 0.6, "c": 7.6, "f": 0.2}, {"id": "cantaloupe", "cat": "fruits", "name": "طالبی", "unit": "گرم", "base": 100, "kcal": 34, "p": 0.8, "c": 8.2, "f": 0.2}, {"id": "melon", "cat": "fruits", "name": "خربزه", "unit": "گرم", "base": 100, "kcal": 36, "p": 0.5, "c": 9.1, "f": 0.1}, {"id": "mango", "cat": "fruits", "name": "انبه تازه", "unit": "گرم", "base": 100, "kcal": 60, "p": 0.8, "c": 15, "f": 0.4}, {"id": "pineapple", "cat": "fruits", "name": "آناناس تازه", "unit": "گرم", "base": 100, "kcal": 50, "p": 0.5, "c": 13.1, "f": 0.1}, {"id": "papaya", "cat": "fruits", "name": "پاپایا", "unit": "گرم", "base": 100, "kcal": 43, "p": 0.5, "c": 10.8, "f": 0.3}, {"id": "persimmon", "cat": "fruits", "name": "خرمالو (متوسط)", "unit": "عدد", "base": 1, "kcal": 118, "p": 1, "c": 31, "f": 0.3}, {"id": "fig_fresh", "cat": "fruits", "name": "انجیر تازه", "unit": "گرم", "base": 100, "kcal": 74, "p": 0.8, "c": 19.2, "f": 0.3}, {"id": "medlar", "cat": "fruits", "name": "ازگیل", "unit": "گرم", "base": 100, "kcal": 47, "p": 0.4, "c": 12.1, "f": 0.2}, {"id": "quince", "cat": "fruits", "name": "به تازه", "unit": "گرم", "base": 100, "kcal": 57, "p": 0.4, "c": 15.3, "f": 0.1}, {"id": "cornelian_cherry", "cat": "fruits", "name": "زغال‌اخته تازه", "unit": "گرم", "base": 100, "kcal": 46, "p": 0.4, "c": 12.2, "f": 0.1}, {"id": "coconut_fresh", "cat": "fruits", "name": "نارگیل تازه", "unit": "گرم", "base": 100, "kcal": 354, "p": 3.3, "c": 15.2, "f": 33.5}, {"id": "avocado", "cat": "fruits", "name": "آووکادو", "unit": "گرم", "base": 100, "kcal": 160, "p": 2, "c": 8.5, "f": 14.7}, {"id": "olive_green", "cat": "fruits", "name": "زیتون سبز بدون هسته", "unit": "گرم", "base": 100, "kcal": 145, "p": 1, "c": 3.8, "f": 15.3}, {"id": "olive_black", "cat": "fruits", "name": "زیتون سیاه", "unit": "گرم", "base": 100, "kcal": 115, "p": 0.8, "c": 6.3, "f": 10.7}, {"id": "olive_parvardeh", "cat": "fruits", "name": "زیتون پرورده شمالی", "unit": "گرم", "base": 100, "kcal": 235, "p": 3.5, "c": 10, "f": 20.5}, {"id": "dates", "cat": "fruits", "name": "خرما مضافتی", "unit": "عدد", "base": 1, "kcal": 23, "p": 0.2, "c": 6, "f": 0}, {"id": "dates_piyarom", "cat": "fruits", "name": "خرما پیارم", "unit": "عدد", "base": 1, "kcal": 28, "p": 0.3, "c": 7.2, "f": 0}, {"id": "dates_zahedi", "cat": "fruits", "name": "خرما زاهدی خشک", "unit": "عدد", "base": 1, "kcal": 22, "p": 0.2, "c": 5.8, "f": 0}, {"id": "raisins", "cat": "fruits", "name": "کشمش پلویی / سبز", "unit": "گرم", "base": 100, "kcal": 299, "p": 3.1, "c": 79.2, "f": 0.5}, {"id": "maviz", "cat": "fruits", "name": "مویز سیاه", "unit": "گرم", "base": 100, "kcal": 295, "p": 3.2, "c": 78, "f": 0.5}, {"id": "dried_fig", "cat": "fruits", "name": "انجیر خشک", "unit": "گرم", "base": 100, "kcal": 249, "p": 3.3, "c": 63.9, "f": 0.9}, {"id": "dried_apricot", "cat": "fruits", "name": "برگه زردآلو (قیسی)", "unit": "گرم", "base": 100, "kcal": 241, "p": 3.4, "c": 62.6, "f": 0.5}, {"id": "dried_plum", "cat": "fruits", "name": "آلو بخارا خشک", "unit": "گرم", "base": 100, "kcal": 240, "p": 2.2, "c": 63.9, "f": 0.4}, {"id": "dried_mulberry", "cat": "fruits", "name": "توت خشک", "unit": "گرم", "base": 100, "kcal": 320, "p": 4.2, "c": 74, "f": 1.5}, {"id": "jujube", "cat": "fruits", "name": "عناب خشک", "unit": "گرم", "base": 100, "kcal": 287, "p": 3.7, "c": 73.6, "f": 1.1}, {"id": "senjed", "cat": "fruits", "name": "سنجد خشک", "unit": "گرم", "base": 100, "kcal": 275, "p": 4.5, "c": 65, "f": 1.2}, {"id": "dried_cranberry", "cat": "fruits", "name": "کرنبری خشک", "unit": "گرم", "base": 100, "kcal": 308, "p": 0.1, "c": 82.4, "f": 1.4}, {"id": "date_syrup", "cat": "fruits", "name": "شیره خرما طبیعی", "unit": "قاشق غذاخوری", "base": 1, "kcal": 60, "p": 0.3, "c": 15, "f": 0}, {"id": "grape_syrup", "cat": "fruits", "name": "شیره انگور طبیعی", "unit": "قاشق غذاخوری", "base": 1, "kcal": 62, "p": 0.2, "c": 15.5, "f": 0}, {"id": "three_syrup", "cat": "fruits", "name": "سه شیره / چهار شیره طبیعی", "unit": "قاشق غذاخوری", "base": 1, "kcal": 64, "p": 0.3, "c": 16, "f": 0}, {"id": "broccoli", "cat": "vegetables", "name": "کلم بروکلی پخته / بخارپز", "unit": "گرم", "base": 100, "kcal": 35, "p": 2.4, "c": 7.2, "f": 0.4}, {"id": "cauliflower", "cat": "vegetables", "name": "گل‌کلم پخته", "unit": "گرم", "base": 100, "kcal": 23, "p": 1.8, "c": 4.1, "f": 0.5}, {"id": "cabbage_white", "cat": "vegetables", "name": "کلم سفید خام", "unit": "گرم", "base": 100, "kcal": 25, "p": 1.3, "c": 5.8, "f": 0.1}, {"id": "cabbage_red", "cat": "vegetables", "name": "کلم بنفش خام", "unit": "گرم", "base": 100, "kcal": 31, "p": 1.4, "c": 7.4, "f": 0.2}, {"id": "brussels_sprouts", "cat": "vegetables", "name": "کلم بروکسل پخته", "unit": "گرم", "base": 100, "kcal": 36, "p": 2.6, "c": 7.1, "f": 0.5}, {"id": "lettuce", "cat": "vegetables", "name": "کاهو رسمی / فرانسوی", "unit": "گرم", "base": 100, "kcal": 15, "p": 1.4, "c": 2.9, "f": 0.2}, {"id": "cucumber", "cat": "vegetables", "name": "خیار سبز", "unit": "گرم", "base": 100, "kcal": 15, "p": 0.7, "c": 3.6, "f": 0.1}, {"id": "tomato", "cat": "vegetables", "name": "گوجه‌فرنگی تازه", "unit": "گرم", "base": 100, "kcal": 18, "p": 0.9, "c": 3.9, "f": 0.2}, {"id": "cherry_tomato", "cat": "vegetables", "name": "گوجه گیلاسی", "unit": "گرم", "base": 100, "kcal": 18, "p": 0.9, "c": 3.9, "f": 0.2}, {"id": "carrot", "cat": "vegetables", "name": "هویج خام / پخته", "unit": "گرم", "base": 100, "kcal": 41, "p": 0.9, "c": 9.6, "f": 0.2}, {"id": "spinach_raw", "cat": "vegetables", "name": "اسفناج خام", "unit": "گرم", "base": 100, "kcal": 23, "p": 2.9, "c": 3.6, "f": 0.4}, {"id": "spinach_cooked", "cat": "vegetables", "name": "اسفناج پخته", "unit": "گرم", "base": 100, "kcal": 23, "p": 3, "c": 3.8, "f": 0.3}, {"id": "celery", "cat": "vegetables", "name": "کرفس تازه", "unit": "گرم", "base": 100, "kcal": 14, "p": 0.7, "c": 3, "f": 0.2}, {"id": "zucchini", "cat": "vegetables", "name": "کدو سبز پخته / گریل", "unit": "گرم", "base": 100, "kcal": 17, "p": 1.2, "c": 3.1, "f": 0.3}, {"id": "pumpkin", "cat": "vegetables", "name": "کدو حلوایی پخته", "unit": "گرم", "base": 100, "kcal": 26, "p": 1, "c": 6.5, "f": 0.1}, {"id": "eggplant_grilled", "cat": "vegetables", "name": "بادمجان کبابی / تنوری", "unit": "گرم", "base": 100, "kcal": 35, "p": 0.8, "c": 8.7, "f": 0.2}, {"id": "bell_pepper", "cat": "vegetables", "name": "فلفل دلمه‌ای رنگی", "unit": "گرم", "base": 100, "kcal": 31, "p": 1, "c": 6, "f": 0.3}, {"id": "green_chili", "cat": "vegetables", "name": "فلفل سبز", "unit": "گرم", "base": 100, "kcal": 20, "p": 0.9, "c": 4.6, "f": 0.2}, {"id": "onion", "cat": "vegetables", "name": "پیاز خام", "unit": "گرم", "base": 100, "kcal": 40, "p": 1.1, "c": 9.3, "f": 0.1}, {"id": "scallion", "cat": "vegetables", "name": "پیازچه تازه", "unit": "گرم", "base": 100, "kcal": 32, "p": 1.8, "c": 7.3, "f": 0.2}, {"id": "garlic", "cat": "vegetables", "name": "سیر تازه", "unit": "حبه", "base": 1, "kcal": 4, "p": 0.2, "c": 1, "f": 0}, {"id": "leek", "cat": "vegetables", "name": "تره‌فرنگی", "unit": "گرم", "base": 100, "kcal": 61, "p": 1.5, "c": 14.2, "f": 0.3}, {"id": "mushroom", "cat": "vegetables", "name": "قارچ دکمه‌ای خام / گریل", "unit": "گرم", "base": 100, "kcal": 22, "p": 3.1, "c": 3.3, "f": 0.3}, {"id": "green_beans", "cat": "vegetables", "name": "لوبیا سبز پخته", "unit": "گرم", "base": 100, "kcal": 35, "p": 1.9, "c": 7.9, "f": 0.3}, {"id": "green_peas", "cat": "vegetables", "name": "نخودفرنگی پخته", "unit": "گرم", "base": 100, "kcal": 84, "p": 5.4, "c": 15.6, "f": 0.2}, {"id": "broad_beans", "cat": "vegetables", "name": "باقالی سبز پخته", "unit": "گرم", "base": 100, "kcal": 110, "p": 7.6, "c": 19.7, "f": 0.4}, {"id": "okra", "cat": "vegetables", "name": "بامیه پخته", "unit": "گرم", "base": 100, "kcal": 33, "p": 1.9, "c": 7.5, "f": 0.2}, {"id": "asparagus", "cat": "vegetables", "name": "مارچوبه پخته", "unit": "گرم", "base": 100, "kcal": 22, "p": 2.4, "c": 4.1, "f": 0.2}, {"id": "beetroot", "cat": "vegetables", "name": "لبو / چغندر پخته", "unit": "گرم", "base": 100, "kcal": 44, "p": 1.7, "c": 10, "f": 0.2}, {"id": "turnip", "cat": "vegetables", "name": "شلغم پخته", "unit": "گرم", "base": 100, "kcal": 22, "p": 0.7, "c": 5.1, "f": 0.1}, {"id": "radish", "cat": "vegetables", "name": "تربچه نقلی", "unit": "گرم", "base": 100, "kcal": 16, "p": 0.7, "c": 3.4, "f": 0.1}, {"id": "sabzi_khordan", "cat": "vegetables", "name": "سبزی خوردن مخلوط (ریحان، نعناع، تره، شاهی)", "unit": "گرم", "base": 100, "kcal": 26, "p": 2.4, "c": 4.5, "f": 0.4}, {"id": "parsley", "cat": "vegetables", "name": "جعفری تازه", "unit": "گرم", "base": 100, "kcal": 36, "p": 3, "c": 6.3, "f": 0.8}, {"id": "cilantro", "cat": "vegetables", "name": "گشنیز تازه", "unit": "گرم", "base": 100, "kcal": 23, "p": 2.1, "c": 3.7, "f": 0.5}, {"id": "mint", "cat": "vegetables", "name": "نعناع تازه", "unit": "گرم", "base": 100, "kcal": 44, "p": 3.3, "c": 8.4, "f": 0.7}, {"id": "basil", "cat": "vegetables", "name": "ریحان تازه", "unit": "گرم", "base": 100, "kcal": 23, "p": 3.2, "c": 2.7, "f": 0.6}, {"id": "dill", "cat": "vegetables", "name": "شوید تازه", "unit": "گرم", "base": 100, "kcal": 43, "p": 3.5, "c": 7, "f": 1.1}, {"id": "ginger", "cat": "vegetables", "name": "زنجبیل تازه", "unit": "گرم", "base": 100, "kcal": 80, "p": 1.8, "c": 17.8, "f": 0.8}, {"id": "salad_mix", "cat": "vegetables", "name": "سالاد فصل (کاهو، خیار، گوجه)", "unit": "گرم", "base": 100, "kcal": 20, "p": 1, "c": 4, "f": 0.2}, {"id": "salad_shirazi", "cat": "vegetables", "name": "سالاد شیرازی (خیار، گوجه، پیاز، آبلیمو)", "unit": "گرم", "base": 100, "kcal": 24, "p": 0.9, "c": 5, "f": 0.2}, {"id": "salad_caesar_diet", "cat": "vegetables", "name": "سالاد سزار رژیمی با سینه مرغ (سس کم‌چرب)", "unit": "گرم", "base": 100, "kcal": 118, "p": 14.5, "c": 5.5, "f": 4.2}, {"id": "salad_quinoa", "cat": "vegetables", "name": "سالاد کینوا و سبزیجات", "unit": "گرم", "base": 100, "kcal": 112, "p": 4.2, "c": 16.5, "f": 3.2}, {"id": "salad_greek", "cat": "vegetables", "name": "سالاد یونانی (سبزیجات، زیتون و پنیر فتا)", "unit": "گرم", "base": 100, "kcal": 88, "p": 3.5, "c": 5.2, "f": 6.2}, {"id": "salad_coleslaw", "cat": "vegetables", "name": "سالاد کلم و هویج رژیمی", "unit": "گرم", "base": 100, "kcal": 58, "p": 1.8, "c": 9.5, "f": 1.5}, {"id": "pickled_cucumber", "cat": "vegetables", "name": "خیارشور", "unit": "گرم", "base": 100, "kcal": 12, "p": 0.5, "c": 2.4, "f": 0.2}, {"id": "torshi_mix", "cat": "vegetables", "name": "ترشی مخلوط خانگی", "unit": "گرم", "base": 100, "kcal": 28, "p": 1, "c": 6, "f": 0.2}, {"id": "borani_esfenaj", "cat": "vegetables", "name": "بورانی اسفناج با ماست کم‌چرب", "unit": "گرم", "base": 100, "kcal": 52, "p": 4, "c": 5.5, "f": 1.4}, {"id": "borani_bademjan", "cat": "vegetables", "name": "بورانی بادمجان کبابی با ماست", "unit": "گرم", "base": 100, "kcal": 58, "p": 3.5, "c": 7.2, "f": 1.6}, {"id": "lentils", "cat": "legumes", "name": "عدس پخته", "unit": "گرم", "base": 100, "kcal": 116, "p": 9, "c": 20, "f": 0.4}, {"id": "red_lentils", "cat": "legumes", "name": "عدس قرمز / دال عدس پخته", "unit": "گرم", "base": 100, "kcal": 118, "p": 8.8, "c": 20.4, "f": 0.4}, {"id": "chickpeas", "cat": "legumes", "name": "نخود پخته", "unit": "گرم", "base": 100, "kcal": 164, "p": 8.9, "c": 27.4, "f": 2.6}, {"id": "pinto_beans", "cat": "legumes", "name": "لوبیا چیتی پخته", "unit": "گرم", "base": 100, "kcal": 143, "p": 9, "c": 26.2, "f": 0.7}, {"id": "kidney_beans", "cat": "legumes", "name": "لوبیا قرمز پخته", "unit": "گرم", "base": 100, "kcal": 127, "p": 8.7, "c": 22.8, "f": 0.5}, {"id": "white_beans", "cat": "legumes", "name": "لوبیا سفید پخته", "unit": "گرم", "base": 100, "kcal": 139, "p": 9.7, "c": 25.1, "f": 0.4}, {"id": "black_eyed_peas", "cat": "legumes", "name": "لوبیا چشم‌بلبلی پخته", "unit": "گرم", "base": 100, "kcal": 116, "p": 7.7, "c": 20.8, "f": 0.5}, {"id": "black_beans", "cat": "legumes", "name": "لوبیا سیاه پخته", "unit": "گرم", "base": 100, "kcal": 132, "p": 8.9, "c": 23.7, "f": 0.5}, {"id": "mung_beans", "cat": "legumes", "name": "ماش پخته", "unit": "گرم", "base": 100, "kcal": 105, "p": 7, "c": 19.2, "f": 0.4}, {"id": "split_peas", "cat": "legumes", "name": "لپه پخته", "unit": "گرم", "base": 100, "kcal": 118, "p": 8.3, "c": 21.1, "f": 0.4}, {"id": "edamame", "cat": "legumes", "name": "ادامامه / لوبیا سویا سبز پخته", "unit": "گرم", "base": 100, "kcal": 121, "p": 11.9, "c": 8.9, "f": 5.2}, {"id": "roasted_chickpeas", "cat": "legumes", "name": "نخودچی برشته", "unit": "گرم", "base": 100, "kcal": 369, "p": 19.3, "c": 61, "f": 6}, {"id": "soy_nuts", "cat": "legumes", "name": "آجیل سویا برشته", "unit": "گرم", "base": 100, "kcal": 446, "p": 39.6, "c": 30.2, "f": 21.6}, {"id": "hummus", "cat": "legumes", "name": "حمص (نخود و ارده)", "unit": "گرم", "base": 100, "kcal": 166, "p": 7.9, "c": 14.3, "f": 9.6}, {"id": "falafel_baked", "cat": "legumes", "name": "فلافل تنوری خانگی", "unit": "گرم", "base": 100, "kcal": 210, "p": 9.5, "c": 28, "f": 6.8}, {"id": "wheat_sprouts", "cat": "legumes", "name": "جوانه گندم تازه", "unit": "گرم", "base": 100, "kcal": 198, "p": 7.5, "c": 42.5, "f": 1.3}, {"id": "mung_sprouts", "cat": "legumes", "name": "جوانه ماش تازه", "unit": "گرم", "base": 100, "kcal": 30, "p": 3, "c": 5.9, "f": 0.2}, {"id": "lentil_sprouts", "cat": "legumes", "name": "جوانه عدس تازه", "unit": "گرم", "base": 100, "kcal": 106, "p": 9, "c": 22.1, "f": 0.6}, {"id": "clover_sprouts", "cat": "legumes", "name": "جوانه شبدر تازه", "unit": "گرم", "base": 100, "kcal": 23, "p": 4, "c": 2.1, "f": 0.7}, {"id": "almonds", "cat": "fats", "name": "بادام درختی خام", "unit": "گرم", "base": 100, "kcal": 579, "p": 21, "c": 22, "f": 50}, {"id": "walnuts", "cat": "fats", "name": "گردو مغز", "unit": "گرم", "base": 100, "kcal": 654, "p": 15, "c": 14, "f": 65}, {"id": "pistachio", "cat": "fats", "name": "پسته خام (مغز)", "unit": "گرم", "base": 100, "kcal": 560, "p": 20.2, "c": 27.2, "f": 45.3}, {"id": "hazelnut", "cat": "fats", "name": "فندق خام (مغز)", "unit": "گرم", "base": 100, "kcal": 628, "p": 15, "c": 16.7, "f": 60.8}, {"id": "cashew", "cat": "fats", "name": "بادام هندی خام", "unit": "گرم", "base": 100, "kcal": 553, "p": 18.2, "c": 30.2, "f": 43.9}, {"id": "peanuts", "cat": "fats", "name": "بادام‌زمینی خام / بو داده", "unit": "گرم", "base": 100, "kcal": 567, "p": 25.8, "c": 16.1, "f": 49.2}, {"id": "mixed_nuts", "cat": "fats", "name": "آجیل چهارمغز خام", "unit": "گرم", "base": 100, "kcal": 605, "p": 18.5, "c": 19.5, "f": 53.5}, {"id": "sunflower_seeds", "cat": "fats", "name": "مغز تخمه آفتابگردان", "unit": "گرم", "base": 100, "kcal": 584, "p": 20.8, "c": 20, "f": 51.5}, {"id": "pumpkin_seeds", "cat": "fats", "name": "مغز تخمه کدو", "unit": "گرم", "base": 100, "kcal": 559, "p": 30.2, "c": 10.7, "f": 49}, {"id": "watermelon_seeds", "cat": "fats", "name": "مغز تخمه هندوانه", "unit": "گرم", "base": 100, "kcal": 557, "p": 28.3, "c": 15.3, "f": 47.4}, {"id": "sesame_seeds", "cat": "fats", "name": "دانه کنجد", "unit": "گرم", "base": 100, "kcal": 573, "p": 17.7, "c": 23.4, "f": 49.7}, {"id": "chia_seeds", "cat": "fats", "name": "دانه چیا", "unit": "گرم", "base": 100, "kcal": 486, "p": 16.5, "c": 42.1, "f": 30.7}, {"id": "flax_seeds", "cat": "fats", "name": "بذر کتان آسیاب‌شده", "unit": "گرم", "base": 100, "kcal": 534, "p": 18.3, "c": 28.9, "f": 42.2}, {"id": "hemp_seeds", "cat": "fats", "name": "شاهدانه (مغز)", "unit": "گرم", "base": 100, "kcal": 553, "p": 31.6, "c": 8.7, "f": 48.8}, {"id": "basil_seeds", "cat": "fats", "name": "تخم شربتی خشک", "unit": "گرم", "base": 100, "kcal": 442, "p": 14.8, "c": 63.8, "f": 13.8}, {"id": "macadamia", "cat": "fats", "name": "فندق استرالیایی / ماکادمیا", "unit": "گرم", "base": 100, "kcal": 718, "p": 7.9, "c": 13.8, "f": 75.8}, {"id": "pecan", "cat": "fats", "name": "گردو آمریکایی / پکان", "unit": "گرم", "base": 100, "kcal": 691, "p": 9.2, "c": 13.9, "f": 72}, {"id": "peanut_butter", "cat": "fats", "name": "کره بادام‌زمینی طبیعی (بدون شکر)", "unit": "گرم", "base": 100, "kcal": 588, "p": 25, "c": 20, "f": 50}, {"id": "almond_butter", "cat": "fats", "name": "کره بادام درختی طبیعی", "unit": "گرم", "base": 100, "kcal": 614, "p": 21, "c": 18.8, "f": 55.5}, {"id": "pistachio_butter", "cat": "fats", "name": "کره پسته طبیعی", "unit": "گرم", "base": 100, "kcal": 575, "p": 20, "c": 26, "f": 46}, {"id": "hazelnut_butter", "cat": "fats", "name": "کره فندق طبیعی", "unit": "گرم", "base": 100, "kcal": 628, "p": 15, "c": 17, "f": 60.5}, {"id": "tahini", "cat": "fats", "name": "ارده کنجد خالص", "unit": "گرم", "base": 100, "kcal": 595, "p": 17, "c": 21.2, "f": 53.8}, {"id": "olive_oil", "cat": "fats", "name": "روغن زیتون فرابکر", "unit": "قاشق غذاخوری", "base": 1, "kcal": 119, "p": 0, "c": 0, "f": 13.5}, {"id": "sesame_oil", "cat": "fats", "name": "روغن کنجد", "unit": "قاشق غذاخوری", "base": 1, "kcal": 120, "p": 0, "c": 0, "f": 13.6}, {"id": "avocado_oil", "cat": "fats", "name": "روغن آووکادو", "unit": "قاشق غذاخوری", "base": 1, "kcal": 124, "p": 0, "c": 0, "f": 14}, {"id": "coconut_oil", "cat": "fats", "name": "روغن نارگیل", "unit": "قاشق غذاخوری", "base": 1, "kcal": 121, "p": 0, "c": 0, "f": 13.5}, {"id": "mct_oil", "cat": "fats", "name": "روغن MCT", "unit": "قاشق غذاخوری", "base": 1, "kcal": 115, "p": 0, "c": 0, "f": 14}, {"id": "ghee_oil", "cat": "fats", "name": "روغن حیوانی / کرمانشاهی", "unit": "قاشق غذاخوری", "base": 1, "kcal": 123, "p": 0, "c": 0, "f": 13.8}, {"id": "canola_oil", "cat": "fats", "name": "روغن کانولا", "unit": "قاشق غذاخوری", "base": 1, "kcal": 124, "p": 0, "c": 0, "f": 14}, {"id": "mayo_light", "cat": "fats", "name": "سس مایونز کم‌چرب", "unit": "قاشق غذاخوری", "base": 1, "kcal": 45, "p": 0.2, "c": 2.5, "f": 3.8}, {"id": "mustard_sauce", "cat": "fats", "name": "سس خردل", "unit": "قاشق غذاخوری", "base": 1, "kcal": 10, "p": 0.6, "c": 0.9, "f": 0.5}, {"id": "pesto_sauce", "cat": "fats", "name": "سس پستو ریحان", "unit": "قاشق غذاخوری", "base": 1, "kcal": 80, "p": 1.5, "c": 1.5, "f": 7.5}, {"id": "omelette_tomato", "cat": "breakfast_snacks", "name": "املت گوجه‌فرنگی کم‌روغن (۲ تخم‌مرغ)", "unit": "پرس", "base": 1, "kcal": 210, "p": 14, "c": 8, "f": 13.5}, {"id": "omelette_spinach", "cat": "breakfast_snacks", "name": "املت قارچ و اسفناج کم‌روغن (۲ تخم‌مرغ)", "unit": "پرس", "base": 1, "kcal": 195, "p": 15.5, "c": 5, "f": 12}, {"id": "omelette_whites", "cat": "breakfast_snacks", "name": "املت ۵ عدد سفیده تخم‌مرغ و سبزیجات", "unit": "پرس", "base": 1, "kcal": 115, "p": 19, "c": 4.5, "f": 1.5}, {"id": "oatmeal_protein", "cat": "breakfast_snacks", "name": "اوتمیل پروتئینی (۵۰گ جو + ۱ اسکوپ وی)", "unit": "پرس", "base": 1, "kcal": 315, "p": 32, "c": 36, "f": 5}, {"id": "oatmeal_banana", "cat": "breakfast_snacks", "name": "اوتمیل موز و دارچین (۵۰گ جو + ۱ موز)", "unit": "پرس", "base": 1, "kcal": 300, "p": 9.8, "c": 60, "f": 3.8}, {"id": "protein_pancake", "cat": "breakfast_snacks", "name": "پنکیک پروتئینی جو دوسر و سفیده", "unit": "پرس", "base": 1, "kcal": 285, "p": 26, "c": 34, "f": 4.5}, {"id": "granola_diet", "cat": "breakfast_snacks", "name": "گرانولا رژیمی بدون شکر", "unit": "گرم", "base": 100, "kcal": 415, "p": 12, "c": 58, "f": 15}, {"id": "cornflakes", "cat": "breakfast_snacks", "name": "کورن‌فلکس ساده", "unit": "گرم", "base": 100, "kcal": 378, "p": 7.5, "c": 84, "f": 0.9}, {"id": "honey", "cat": "breakfast_snacks", "name": "عسل طبیعی", "unit": "قاشق غذاخوری", "base": 1, "kcal": 64, "p": 0.1, "c": 17.3, "f": 0}, {"id": "diet_jam", "cat": "breakfast_snacks", "name": "مربای رژیمی بدون شکر", "unit": "قاشق غذاخوری", "base": 1, "kcal": 22, "p": 0.1, "c": 5.5, "f": 0}, {"id": "halva_ardeh", "cat": "breakfast_snacks", "name": "حلوا ارده سنتی", "unit": "گرم", "base": 100, "kcal": 516, "p": 12.5, "c": 48, "f": 30.5}, {"id": "dark_choco_70", "cat": "breakfast_snacks", "name": "شکلات تلخ ۷۰٪", "unit": "گرم", "base": 100, "kcal": 598, "p": 7.8, "c": 45.9, "f": 42.6}, {"id": "dark_choco_85", "cat": "breakfast_snacks", "name": "شکلات تلخ ۸۵٪", "unit": "گرم", "base": 100, "kcal": 592, "p": 9.5, "c": 33, "f": 46}, {"id": "dark_choco_90", "cat": "breakfast_snacks", "name": "شکلات تلخ ۹۰٪", "unit": "گرم", "base": 100, "kcal": 585, "p": 10.5, "c": 26, "f": 48}, {"id": "protein_bar", "cat": "breakfast_snacks", "name": "پروتئین بار ورزشی (۶۰ گرمی)", "unit": "عدد", "base": 1, "kcal": 215, "p": 20, "c": 21, "f": 7}, {"id": "energy_bar_date", "cat": "breakfast_snacks", "name": "انرژی بار خرما و مغزها (۴۰ گرمی)", "unit": "عدد", "base": 1, "kcal": 155, "p": 4.5, "c": 24, "f": 5}, {"id": "saghe_talaei", "cat": "breakfast_snacks", "name": "بیسکویت ساقه‌طلایی", "unit": "عدد", "base": 1, "kcal": 68, "p": 1.3, "c": 10.5, "f": 2.4}, {"id": "popcorn_air", "cat": "breakfast_snacks", "name": "پاپ‌کورن بدون روغن (هواپز)", "unit": "گرم", "base": 100, "kcal": 387, "p": 12.9, "c": 77.8, "f": 4.5}, {"id": "nokhodchi_keshmesh", "cat": "breakfast_snacks", "name": "نخودچی و کشمش مخلوط", "unit": "گرم", "base": 100, "kcal": 334, "p": 11.2, "c": 70, "f": 3.2}, {"id": "lavashak_natural", "cat": "breakfast_snacks", "name": "لواشک طبیعی بدون شکر", "unit": "گرم", "base": 100, "kcal": 245, "p": 2, "c": 60, "f": 0.5}, {"id": "diet_jelly", "cat": "breakfast_snacks", "name": "ژله رژیمی بدون شکر", "unit": "کاسه", "base": 1, "kcal": 15, "p": 2, "c": 1.5, "f": 0}, {"id": "chia_pudding", "cat": "breakfast_snacks", "name": "پودینگ دانه چیا با شیر بادام", "unit": "پرس", "base": 1, "kcal": 185, "p": 6.5, "c": 14, "f": 11.5}, {"id": "protein_icecream", "cat": "breakfast_snacks", "name": "بستنی پروتئینی کم‌کالری", "unit": "گرم", "base": 100, "kcal": 115, "p": 10, "c": 14, "f": 2.5}, {"id": "shake_banana_whey", "cat": "breakfast_snacks", "name": "شیک موز و پروتئین وی", "unit": "لیوان", "base": 1, "kcal": 245, "p": 26, "c": 31, "f": 2.2}, {"id": "shake_oat_pb", "cat": "breakfast_snacks", "name": "شیک حجمی جو دوسر و کره بادام‌زمینی", "unit": "لیوان", "base": 1, "kcal": 465, "p": 32, "c": 52, "f": 14}, {"id": "smoothie_berry", "cat": "breakfast_snacks", "name": "اسموتی توت‌فرنگی و ماست یونانی", "unit": "لیوان", "base": 1, "kcal": 165, "p": 13, "c": 21, "f": 2.5}, {"id": "protein_pudding_kalleh", "cat": "breakfast_snacks", "name": "دسر پروتئینی کاله پرو", "unit": "عدد", "base": 1, "kcal": 150, "p": 18, "c": 14, "f": 2.5}, {"id": "espresso", "cat": "drinks", "name": "قهوه اسپرسو (تک‌شات بدون شکر)", "unit": "فنجان", "base": 1, "kcal": 3, "p": 0.1, "c": 0.5, "f": 0}, {"id": "americano", "cat": "drinks", "name": "قهوه آمریکانو بدون شکر", "unit": "لیوان", "base": 1, "kcal": 5, "p": 0.2, "c": 0.8, "f": 0}, {"id": "turkish_coffee", "cat": "drinks", "name": "قهوه ترک بدون شکر", "unit": "فنجان", "base": 1, "kcal": 4, "p": 0.2, "c": 0.7, "f": 0}, {"id": "brewed_coffee", "cat": "drinks", "name": "قهوه دمی / فرانسه بدون شکر", "unit": "لیوان", "base": 1, "kcal": 3, "p": 0.2, "c": 0, "f": 0}, {"id": "latte_lowfat", "cat": "drinks", "name": "لاته با شیر کم‌چرب بدون شکر", "unit": "لیوان", "base": 1, "kcal": 95, "p": 6.8, "c": 9.5, "f": 3}, {"id": "cappuccino_lowfat", "cat": "drinks", "name": "کاپوچینو کم‌چرب بدون شکر", "unit": "فنجان", "base": 1, "kcal": 72, "p": 5.2, "c": 7.2, "f": 2.2}, {"id": "black_tea", "cat": "drinks", "name": "چای سیاه بدون شکر", "unit": "لیوان", "base": 1, "kcal": 2, "p": 0, "c": 0.5, "f": 0}, {"id": "green_tea", "cat": "drinks", "name": "چای سبز بدون شکر", "unit": "لیوان", "base": 1, "kcal": 2, "p": 0, "c": 0.4, "f": 0}, {"id": "chamomile_tea", "cat": "drinks", "name": "دمنوش بابونه", "unit": "لیوان", "base": 1, "kcal": 2, "p": 0, "c": 0.5, "f": 0}, {"id": "ginger_lemon_tea", "cat": "drinks", "name": "دمنوش زنجبیل و لیمو", "unit": "لیوان", "base": 1, "kcal": 8, "p": 0.1, "c": 1.8, "f": 0}, {"id": "orange_juice", "cat": "drinks", "name": "آب پرتقال طبیعی تازه", "unit": "میلی‌لیتر", "base": 100, "kcal": 45, "p": 0.7, "c": 10.4, "f": 0.2}, {"id": "apple_juice", "cat": "drinks", "name": "آب سیب طبیعی", "unit": "میلی‌لیتر", "base": 100, "kcal": 46, "p": 0.1, "c": 11.3, "f": 0.1}, {"id": "carrot_juice", "cat": "drinks", "name": "آب هویج طبیعی", "unit": "میلی‌لیتر", "base": 100, "kcal": 40, "p": 0.9, "c": 9.3, "f": 0.2}, {"id": "celery_juice", "cat": "drinks", "name": "آب کرفس تازه", "unit": "میلی‌لیتر", "base": 100, "kcal": 16, "p": 0.7, "c": 3.2, "f": 0.2}, {"id": "pomegranate_juice", "cat": "drinks", "name": "آب انار طبیعی", "unit": "میلی‌لیتر", "base": 100, "kcal": 54, "p": 0.2, "c": 13.1, "f": 0.3}, {"id": "watermelon_juice", "cat": "drinks", "name": "آب هندوانه تازه", "unit": "میلی‌لیتر", "base": 100, "kcal": 30, "p": 0.6, "c": 7.5, "f": 0.2}, {"id": "coconut_water", "cat": "drinks", "name": "آب نارگیل طبیعی", "unit": "میلی‌لیتر", "base": 100, "kcal": 19, "p": 0.7, "c": 3.7, "f": 0.2}, {"id": "khakshir_drink", "cat": "drinks", "name": "شربت خاکشیر بدون شکر", "unit": "لیوان", "base": 1, "kcal": 28, "p": 1.2, "c": 4.5, "f": 0.6}, {"id": "chicken_shawarma_home", "cat": "iranian", "name": "شاورما مرغ خانگی کم‌روغن", "unit": "گرم", "base": 100, "kcal": 178, "p": 24, "c": 6, "f": 6.2}, {"id": "chicken_stroganoff_diet", "cat": "iranian", "name": "چیکن استراگانف رژیمی با شیر کم‌چرب", "unit": "گرم", "base": 100, "kcal": 162, "p": 18.5, "c": 9, "f": 5.5}, {"id": "beef_stroganoff_diet", "cat": "iranian", "name": "بیف استراگانف رژیمی", "unit": "گرم", "base": 100, "kcal": 185, "p": 19, "c": 8.5, "f": 8.2}, {"id": "morgh_shekampor", "cat": "iranian", "name": "مرغ شکم‌پر شمالی", "unit": "گرم", "base": 100, "kcal": 218, "p": 22, "c": 9, "f": 10.5}, {"id": "akbar_joojeh", "cat": "iranian", "name": "اکبر جوجه (بدون روغن اضافه)", "unit": "گرم", "base": 100, "kcal": 225, "p": 24, "c": 2, "f": 13.5}, {"id": "tas_kabab", "cat": "iranian", "name": "تاس کباب گوشت و سبزیجات", "unit": "گرم", "base": 100, "kcal": 152, "p": 12.5, "c": 12, "f": 6}, {"id": "goosht_lobia", "cat": "iranian", "name": "خوراک گوشت و لوبیا سفید", "unit": "گرم", "base": 100, "kcal": 158, "p": 14, "c": 15, "f": 4.8}, {"id": "khorak_zaban", "cat": "iranian", "name": "خوراک زبان گوساله با قارچ", "unit": "گرم", "base": 100, "kcal": 235, "p": 20, "c": 4, "f": 15.5}, {"id": "khorak_jegar", "cat": "iranian", "name": "خوراک جگر و پیاز کم‌روغن", "unit": "گرم", "base": 100, "kcal": 172, "p": 23, "c": 5, "f": 6.5}, {"id": "bandari_diet", "cat": "iranian", "name": "خوراک سیب‌زمینی و مرغ ادویه‌دار (بندری رژیمی)", "unit": "گرم", "base": 100, "kcal": 155, "p": 16, "c": 15, "f": 3.5}, {"id": "kaljoosh", "cat": "iranian", "name": "کله‌جوش سنتی با کشک و گردو", "unit": "گرم", "base": 100, "kcal": 168, "p": 9.5, "c": 8, "f": 11}, {"id": "eshkeneh", "cat": "iranian", "name": "اشکنه تخم‌مرغ سنتی", "unit": "گرم", "base": 100, "kcal": 128, "p": 7.5, "c": 11, "f": 6}, {"id": "nargesi_esfenaj", "cat": "iranian", "name": "نرگسی اسفناج (اسفناج و تخم‌مرغ)", "unit": "گرم", "base": 100, "kcal": 118, "p": 8.2, "c": 5.5, "f": 7}, {"id": "kuku_kadoo", "cat": "iranian", "name": "کوکو کدو سبز کم‌روغن", "unit": "گرم", "base": 100, "kcal": 135, "p": 6.5, "c": 11, "f": 7.2}, {"id": "kuku_bademjan", "cat": "iranian", "name": "کوکو بادمجان کم‌روغن", "unit": "گرم", "base": 100, "kcal": 148, "p": 6.2, "c": 12, "f": 8.2}, {"id": "kuku_morgh", "cat": "iranian", "name": "کوکو سینه مرغ کم‌روغن", "unit": "گرم", "base": 100, "kcal": 172, "p": 18, "c": 8.5, "f": 7}, {"id": "shami_lapeh", "cat": "iranian", "name": "شامی لپه خانگی کم‌روغن", "unit": "گرم", "base": 100, "kcal": 198, "p": 14, "c": 16, "f": 8.8}, {"id": "dolmeh_felfel", "cat": "iranian", "name": "دلمه فلفل دلمه‌ای", "unit": "گرم", "base": 100, "kcal": 138, "p": 8.5, "c": 16, "f": 4.5}, {"id": "dolmeh_kalam", "cat": "iranian", "name": "دلمه کلم برگ", "unit": "گرم", "base": 100, "kcal": 142, "p": 8.2, "c": 17, "f": 4.6}, {"id": "dolmeh_bademjan", "cat": "iranian", "name": "دلمه بادمجان", "unit": "گرم", "base": 100, "kcal": 148, "p": 8, "c": 16.5, "f": 5.5}, {"id": "tahchin_meat", "cat": "iranian", "name": "ته‌چین گوشت کم‌روغن", "unit": "گرم", "base": 100, "kcal": 228, "p": 12, "c": 26, "f": 8.2}, {"id": "shirin_polow", "cat": "iranian", "name": "شیرین‌پلو با مرغ", "unit": "گرم", "base": 100, "kcal": 192, "p": 9, "c": 32, "f": 3.4}, {"id": "morasa_polow", "cat": "iranian", "name": "مرصع‌پلو با مرغ", "unit": "گرم", "base": 100, "kcal": 198, "p": 9.2, "c": 31, "f": 4.2}, {"id": "gheymeh_nesar", "cat": "iranian", "name": "قیمه نثار قزوین", "unit": "گرم", "base": 100, "kcal": 215, "p": 11.5, "c": 25, "f": 7.8}, {"id": "khoresht_mast", "cat": "iranian", "name": "خورشت ماست اصفهانی", "unit": "گرم", "base": 100, "kcal": 175, "p": 10.5, "c": 18, "f": 6.8}, {"id": "khoresht_gharch", "cat": "iranian", "name": "خورشت قارچ و مرغ کم‌روغن", "unit": "گرم", "base": 100, "kcal": 125, "p": 13, "c": 6.5, "f": 5.2}, {"id": "khoresht_kadoo", "cat": "iranian", "name": "خورشت کدو حلوایی با مرغ", "unit": "گرم", "base": 100, "kcal": 132, "p": 11, "c": 14, "f": 3.8}, {"id": "khoresht_sabzi_chicken", "cat": "iranian", "name": "قورمه‌سبزی با سینه مرغ (رژیمی)", "unit": "گرم", "base": 100, "kcal": 126, "p": 13.5, "c": 8.5, "f": 4.2}, {"id": "gheimeh_chicken", "cat": "iranian", "name": "خورشت قیمه با سینه مرغ (رژیمی)", "unit": "گرم", "base": 100, "kcal": 130, "p": 13.5, "c": 11, "f": 3.5}, {"id": "khoresht_anarbij", "cat": "iranian", "name": "خورشت اناربیج شمالی", "unit": "گرم", "base": 100, "kcal": 220, "p": 12, "c": 11, "f": 14.5}, {"id": "baghali_ghatogh", "cat": "iranian", "name": "باقالی‌قاتق گیلانی با تخم‌مرغ", "unit": "گرم", "base": 100, "kcal": 142, "p": 8.8, "c": 13, "f": 6.2}, {"id": "torsh_tareh", "cat": "iranian", "name": "ترش‌تره گیلانی", "unit": "گرم", "base": 100, "kcal": 92, "p": 4.2, "c": 9.5, "f": 4.2}, {"id": "sir_ghalieh", "cat": "iranian", "name": "سیرقلیه شمالی با مرغ", "unit": "گرم", "base": 100, "kcal": 155, "p": 14, "c": 7.5, "f": 7.5}, {"id": "mahi_shekampor", "cat": "iranian", "name": "ماهی شکم‌پر شمالی تنوری", "unit": "گرم", "base": 100, "kcal": 192, "p": 21, "c": 7, "f": 9}, {"id": "meygoo_polow", "cat": "iranian", "name": "میگوپلو جنوبی کم‌روغن", "unit": "گرم", "base": 100, "kcal": 164, "p": 12.5, "c": 24, "f": 2.2}, {"id": "havari_mahi", "cat": "iranian", "name": "هواری ماهی جنوبی", "unit": "گرم", "base": 100, "kcal": 168, "p": 12, "c": 24.5, "f": 2.5}, {"id": "sambouseh_baked", "cat": "iranian", "name": "سمبوسه تنوری سیب‌زمینی و سبزی", "unit": "گرم", "base": 100, "kcal": 215, "p": 6, "c": 36, "f": 5.2}, {"id": "piroshki_meat_baked", "cat": "iranian", "name": "پیراشکی گوشت تنوری خانگی", "unit": "گرم", "base": 100, "kcal": 235, "p": 13, "c": 29, "f": 7.5}, {"id": "ash_mast", "cat": "iranian", "name": "آش ماست کم‌چرب", "unit": "گرم", "base": 100, "kcal": 96, "p": 4.5, "c": 14.5, "f": 2.2}, {"id": "ash_gandom", "cat": "iranian", "name": "آش گندم با حبوبات", "unit": "گرم", "base": 100, "kcal": 112, "p": 5.2, "c": 18.5, "f": 1.8}, {"id": "ash_anar", "cat": "iranian", "name": "آش انار", "unit": "گرم", "base": 100, "kcal": 125, "p": 5.8, "c": 20, "f": 2.5}, {"id": "ash_shalgham", "cat": "iranian", "name": "آش شلغم", "unit": "گرم", "base": 100, "kcal": 88, "p": 3.8, "c": 15, "f": 1.4}, {"id": "soup_shirmorgh", "cat": "iranian", "name": "سوپ شیر و مرغ کم‌چرب", "unit": "گرم", "base": 100, "kcal": 94, "p": 8.5, "c": 9.5, "f": 2.4}, {"id": "soup_tomato", "cat": "iranian", "name": "سوپ گوجه‌فرنگی و ریحان", "unit": "گرم", "base": 100, "kcal": 56, "p": 2, "c": 9.5, "f": 1.2}, {"id": "soup_broccoli", "cat": "iranian", "name": "سوپ کلم بروکلی رژیمی", "unit": "گرم", "base": 100, "kcal": 62, "p": 3.8, "c": 7.5, "f": 1.8}, {"id": "soup_pumpkin", "cat": "iranian", "name": "سوپ کدو حلوایی رژیمی", "unit": "گرم", "base": 100, "kcal": 58, "p": 2.2, "c": 10.5, "f": 1}, {"id": "pasta_chicken_pesto", "cat": "iranian", "name": "پاستا سینه مرغ و سس پستو کم‌چرب", "unit": "گرم", "base": 100, "kcal": 178, "p": 14.5, "c": 19, "f": 4.8}, {"id": "pasta_alfredo_diet", "cat": "iranian", "name": "پاستا آلفردو رژیمی با مرغ و شیر", "unit": "گرم", "base": 100, "kcal": 168, "p": 14, "c": 18.5, "f": 4.2}, {"id": "salad_pasta_chicken", "cat": "iranian", "name": "سالاد ماکارونی رژیمی با مرغ و ماست", "unit": "گرم", "base": 100, "kcal": 145, "p": 11.5, "c": 18, "f": 3}, {"id": "burrito_bowl_chicken", "cat": "iranian", "name": "بشقاب رژیمی مرغ، برنج، لوبیا و ذرت", "unit": "گرم", "base": 100, "kcal": 148, "p": 15.5, "c": 16.5, "f": 2.2}, {"id": "chicken_wrap_whole", "cat": "iranian", "name": "رول سینه مرغ گریل با نان لواش/تورتیلا", "unit": "عدد", "base": 1, "kcal": 285, "p": 29, "c": 28, "f": 6}, {"id": "tuna_sandwich_whole", "cat": "iranian", "name": "ساندویچ تن ماهی در آب‌نمک با نان سبوس‌دار", "unit": "عدد", "base": 1, "kcal": 295, "p": 31, "c": 32, "f": 4.5}, {"id": "egg_sandwich_whole", "cat": "iranian", "name": "ساندویچ تخم‌مرغ آب‌پز با نان سنگک", "unit": "عدد", "base": 1, "kcal": 275, "p": 17, "c": 31, "f": 9}, {"id": "turkey_sandwich", "cat": "iranian", "name": "ساندویچ سینه بوقلمون و سبزیجات", "unit": "عدد", "base": 1, "kcal": 280, "p": 30, "c": 29, "f": 4.8}, {"id": "chicken_minced", "cat": "protein", "name": "گوشت چرخ‌کرده سینه مرغ", "unit": "گرم", "base": 100, "kcal": 143, "p": 26, "c": 0, "f": 3.8}, {"id": "turkey_sausage_diet", "cat": "protein", "name": "سوسیس بوقلمون رژیمی کم‌چرب", "unit": "گرم", "base": 100, "kcal": 152, "p": 19, "c": 3, "f": 7}, {"id": "beef_jerky", "cat": "protein", "name": "بیف جرکی / گوشت خشک پروتئینی", "unit": "گرم", "base": 100, "kcal": 310, "p": 55, "c": 6, "f": 6.5}, {"id": "veal_cutlet", "cat": "protein", "name": "استیک راسته گوساله گریل", "unit": "گرم", "base": 100, "kcal": 196, "p": 28.5, "c": 0, "f": 8.5}, {"id": "beef_tenderloin", "cat": "protein", "name": "استیک فیله مینیون گوساله", "unit": "گرم", "base": 100, "kcal": 188, "p": 28, "c": 0, "f": 8}, {"id": "chicken_steak", "cat": "protein", "name": "استیک سینه مرغ گریل‌شده", "unit": "گرم", "base": 100, "kcal": 168, "p": 30.5, "c": 0.5, "f": 4}, {"id": "salmon_smoked", "cat": "protein", "name": "ماهی سالمون دودی", "unit": "گرم", "base": 100, "kcal": 117, "p": 18.3, "c": 0, "f": 4.3}, {"id": "cod_fish", "cat": "protein", "name": "ماهی کاد / روغن پخته", "unit": "گرم", "base": 100, "kcal": 105, "p": 22.8, "c": 0, "f": 0.9}, {"id": "sea_bass", "cat": "protein", "name": "ماهی سی‌باس (قاروص) پخته", "unit": "گرم", "base": 100, "kcal": 124, "p": 23.6, "c": 0, "f": 2.6}, {"id": "calamari", "cat": "protein", "name": "ماهی مرکب / کالاماری گریل", "unit": "گرم", "base": 100, "kcal": 104, "p": 18, "c": 3.5, "f": 1.5}, {"id": "crab_meat", "cat": "protein", "name": "گوشت خرچنگ پخته", "unit": "گرم", "base": 100, "kcal": 97, "p": 19.4, "c": 0, "f": 1.5}, {"id": "soy_isolate_scoop", "cat": "protein", "name": "پروتئین سویا ایزوله (۱ اسکوپ)", "unit": "اسکوپ", "base": 1, "kcal": 110, "p": 25, "c": 1, "f": 0.5}, {"id": "pea_protein_scoop", "cat": "protein", "name": "پروتئین نخود گیاهی (۱ اسکوپ)", "unit": "اسکوپ", "base": 1, "kcal": 115, "p": 24, "c": 2, "f": 1.5}, {"id": "egg_white_liquid", "cat": "protein", "name": "سفیده تخم‌مرغ پاستوریزه مایع", "unit": "میلی‌لیتر", "base": 100, "kcal": 52, "p": 10.9, "c": 0.7, "f": 0.2}, {"id": "sangak_slice", "cat": "carbs", "name": "نان سنگک (یک کف دست ۳۰ گرمی)", "unit": "کف دست", "base": 1, "kcal": 77, "p": 2.6, "c": 15.3, "f": 0.5}, {"id": "barbari_slice", "cat": "carbs", "name": "نان بربری (یک کف دست ۳۰ گرمی)", "unit": "کف دست", "base": 1, "kcal": 80, "p": 2.6, "c": 16.2, "f": 0.5}, {"id": "lavash_sheet", "cat": "carbs", "name": "نان لواش (یک کف دست ۲۵ گرمی)", "unit": "کف دست", "base": 1, "kcal": 70, "p": 2.3, "c": 14.1, "f": 0.3}, {"id": "taftoon_slice", "cat": "carbs", "name": "نان تافتون (یک کف دست ۳۰ گرمی)", "unit": "کف دست", "base": 1, "kcal": 82, "p": 2.7, "c": 16.5, "f": 0.4}, {"id": "tortilla_whole", "cat": "carbs", "name": "نان تورتیلا سبوس‌دار", "unit": "عدد", "base": 1, "kcal": 130, "p": 4.5, "c": 22, "f": 3}, {"id": "tortilla_corn", "cat": "carbs", "name": "نان تورتیلا ذرت (بدون گلوتن)", "unit": "عدد", "base": 1, "kcal": 65, "p": 1.5, "c": 13, "f": 0.8}, {"id": "spelt_bread", "cat": "carbs", "name": "نان اسپلت سبوس‌دار", "unit": "گرم", "base": 100, "kcal": 250, "p": 10, "c": 47, "f": 2}, {"id": "sourdough_bread", "cat": "carbs", "name": "نان خمیرترش طبیعی (ساوردو)", "unit": "گرم", "base": 100, "kcal": 260, "p": 9.5, "c": 51, "f": 1.2}, {"id": "cream_of_rice", "cat": "carbs", "name": "کرم برنج / حریره برنج ورزشی (خشک)", "unit": "گرم", "base": 100, "kcal": 365, "p": 6.5, "c": 81, "f": 0.8}, {"id": "semolina", "cat": "carbs", "name": "سمولینا (آرد ایرمیک)", "unit": "گرم", "base": 100, "kcal": 360, "p": 12.7, "c": 72.8, "f": 1.1}, {"id": "polenta_cooked", "cat": "carbs", "name": "پولنتا / بلغور ذرت پخته", "unit": "گرم", "base": 100, "kcal": 75, "p": 1.7, "c": 16, "f": 0.4}, {"id": "yam_cooked", "cat": "carbs", "name": "سیب‌زمینی هندی / یام پخته", "unit": "گرم", "base": 100, "kcal": 116, "p": 1.5, "c": 27.5, "f": 0.1}, {"id": "taro_cooked", "cat": "carbs", "name": "ریشه تارو پخته", "unit": "گرم", "base": 100, "kcal": 142, "p": 0.5, "c": 34.6, "f": 0.1}, {"id": "cassava_cooked", "cat": "carbs", "name": "کاساوا پخته", "unit": "گرم", "base": 100, "kcal": 160, "p": 1.4, "c": 38, "f": 0.3}, {"id": "rice_vermicelli", "cat": "carbs", "name": "ورمیشل برنج پخته (بدون گلوتن)", "unit": "گرم", "base": 100, "kcal": 108, "p": 1.2, "c": 24.5, "f": 0.2}, {"id": "chickpea_pasta", "cat": "carbs", "name": "پاستا نخود پروتئینی پخته (بدون گلوتن)", "unit": "گرم", "base": 100, "kcal": 155, "p": 11, "c": 24, "f": 2.2}, {"id": "lentil_pasta", "cat": "carbs", "name": "پاستا عدس قرمز پخته (بدون گلوتن)", "unit": "گرم", "base": 100, "kcal": 150, "p": 11.5, "c": 25, "f": 0.9}, {"id": "pomelo", "cat": "fruits", "name": "دارابی / پوملو", "unit": "گرم", "base": 100, "kcal": 38, "p": 0.8, "c": 9.6, "f": 0.1}, {"id": "kumquat", "cat": "fruits", "name": "کامکوات", "unit": "گرم", "base": 100, "kcal": 71, "p": 1.9, "c": 15.9, "f": 0.9}, {"id": "passion_fruit", "cat": "fruits", "name": "پشن‌فروت", "unit": "گرم", "base": 100, "kcal": 97, "p": 2.2, "c": 23.4, "f": 0.7}, {"id": "dragon_fruit", "cat": "fruits", "name": "میوه اژدها (دراگون فروت)", "unit": "گرم", "base": 100, "kcal": 60, "p": 1.2, "c": 13, "f": 0.4}, {"id": "lychee", "cat": "fruits", "name": "لیچی تازه", "unit": "گرم", "base": 100, "kcal": 66, "p": 0.8, "c": 16.5, "f": 0.4}, {"id": "guava", "cat": "fruits", "name": "گواوا / زیتون محلی چابهار", "unit": "گرم", "base": 100, "kcal": 68, "p": 2.6, "c": 14.3, "f": 1}, {"id": "barberry_dried", "cat": "fruits", "name": "زرشک خشک", "unit": "گرم", "base": 100, "kcal": 316, "p": 3.6, "c": 63.9, "f": 3.5}, {"id": "sour_plum_lavashak", "cat": "fruits", "name": "آلوچه جنگلی", "unit": "گرم", "base": 100, "kcal": 48, "p": 0.8, "c": 11.5, "f": 0.2}, {"id": "prunes", "cat": "fruits", "name": "آلو خشک سیاه", "unit": "گرم", "base": 100, "kcal": 240, "p": 2.2, "c": 63.9, "f": 0.4}, {"id": "goji_berry", "cat": "fruits", "name": "گوجی‌بری خشک", "unit": "گرم", "base": 100, "kcal": 349, "p": 14.3, "c": 77.1, "f": 0.4}, {"id": "artichoke", "cat": "vegetables", "name": "کنگر فرنگی (آرتیشو) پخته", "unit": "گرم", "base": 100, "kcal": 53, "p": 2.9, "c": 11.9, "f": 0.3}, {"id": "fennel", "cat": "vegetables", "name": "رازیانه تازه", "unit": "گرم", "base": 100, "kcal": 31, "p": 1.2, "c": 7.3, "f": 0.2}, {"id": "arugula", "cat": "vegetables", "name": "روکولا / منداب تازه", "unit": "گرم", "base": 100, "kcal": 25, "p": 2.6, "c": 3.7, "f": 0.7}, {"id": "kale", "cat": "vegetables", "name": "کلم کیل تازه", "unit": "گرم", "base": 100, "kcal": 49, "p": 4.3, "c": 8.8, "f": 0.9}, {"id": "bok_choy", "cat": "vegetables", "name": "کلم بوک چوی", "unit": "گرم", "base": 100, "kcal": 13, "p": 1.5, "c": 2.2, "f": 0.2}, {"id": "watercress", "cat": "vegetables", "name": "شاهی آبی", "unit": "گرم", "base": 100, "kcal": 11, "p": 2.3, "c": 1.3, "f": 0.1}, {"id": "bamboo_shoots", "cat": "vegetables", "name": "جوانه بامبو پخته", "unit": "گرم", "base": 100, "kcal": 12, "p": 1.5, "c": 1.9, "f": 0.2}, {"id": "sun_dried_tomato", "cat": "vegetables", "name": "گوجه‌فرنگی خشک‌شده", "unit": "گرم", "base": 100, "kcal": 258, "p": 14.1, "c": 55.8, "f": 3}, {"id": "tomato_paste", "cat": "vegetables", "name": "رب گوجه‌فرنگی", "unit": "قاشق غذاخوری", "base": 1, "kcal": 13, "p": 0.7, "c": 3, "f": 0.1}, {"id": "pomegranate_paste", "cat": "vegetables", "name": "رب انار طبیعی", "unit": "قاشق غذاخوری", "base": 1, "kcal": 45, "p": 0.3, "c": 11, "f": 0.1}, {"id": "ayran_pro", "cat": "dairy", "name": "دوغ کفیر پروبیوتیک", "unit": "میلی‌لیتر", "base": 100, "kcal": 35, "p": 2.8, "c": 3.2, "f": 1}, {"id": "quark_cheese", "cat": "dairy", "name": "پنیر کوارک کم‌چرب (پرپروتئین)", "unit": "گرم", "base": 100, "kcal": 68, "p": 12, "c": 3.5, "f": 0.4}, {"id": "skyr_plain", "cat": "dairy", "name": "ماست اسکایر ایسلندی ساده", "unit": "گرم", "base": 100, "kcal": 63, "p": 11, "c": 4, "f": 0.2}, {"id": "whey_cheese", "cat": "dairy", "name": "پنیر آب‌پنیر (ریکوتا رژیمی)", "unit": "گرم", "base": 100, "kcal": 122, "p": 12, "c": 4.2, "f": 6}, {"id": "goat_cheese", "cat": "dairy", "name": "پنیر بز تازه", "unit": "گرم", "base": 100, "kcal": 264, "p": 18.5, "c": 0.1, "f": 21.1}, {"id": "sheep_yogurt", "cat": "dairy", "name": "ماست گوسفندی سنتی", "unit": "گرم", "base": 100, "kcal": 95, "p": 5.5, "c": 5, "f": 6}, {"id": "rice_pudding_diet", "cat": "breakfast_snacks", "name": "شیربرنج رژیمی کم‌شیرین", "unit": "گرم", "base": 100, "kcal": 108, "p": 3.5, "c": 19.5, "f": 1.8}, {"id": "fereni_diet", "cat": "breakfast_snacks", "name": "فرنی آرد برنج کم‌شیرین", "unit": "گرم", "base": 100, "kcal": 115, "p": 3.2, "c": 21, "f": 2}, {"id": "shole_zard", "cat": "breakfast_snacks", "name": "شله‌زرد", "unit": "گرم", "base": 100, "kcal": 165, "p": 2.1, "c": 35, "f": 2}, {"id": "samanu", "cat": "breakfast_snacks", "name": "سمنو طبیعی (بدون شکر)", "unit": "گرم", "base": 100, "kcal": 185, "p": 4.5, "c": 39, "f": 1.2}, {"id": "oat_cookie_home", "cat": "breakfast_snacks", "name": "کوکی جو دوسر و موز خانگی", "unit": "عدد", "base": 1, "kcal": 95, "p": 3.2, "c": 16, "f": 2.2}, {"id": "protein_muffin", "cat": "breakfast_snacks", "name": "مافین پروتئینی خانگی", "unit": "عدد", "base": 1, "kcal": 145, "p": 12, "c": 15, "f": 4}, {"id": "date_walnut_ball", "cat": "breakfast_snacks", "name": "توپک خرما و گردو (بدون شکر)", "unit": "عدد", "base": 1, "kcal": 78, "p": 1.8, "c": 11, "f": 3.2}, {"id": "kombucha", "cat": "drinks", "name": "کامبوچا کم‌شکر (پروبیوتیک)", "unit": "میلی‌لیتر", "base": 100, "kcal": 18, "p": 0, "c": 4.2, "f": 0}, {"id": "electrolyte_drink", "cat": "drinks", "name": "نوشیدنی الکترولیت بدون قند", "unit": "لیوان", "base": 1, "kcal": 10, "p": 0, "c": 2.5, "f": 0}, {"id": "matcha_tea", "cat": "drinks", "name": "چای ماچا بدون شکر", "unit": "لیوان", "base": 1, "kcal": 5, "p": 0.5, "c": 0.8, "f": 0}, {"id": "hibiscus_tea", "cat": "drinks", "name": "دمنوش چای ترش بدون شکر", "unit": "لیوان", "base": 1, "kcal": 3, "p": 0, "c": 0.7, "f": 0}, {"id": "cinnamon_tea", "cat": "drinks", "name": "دمنوش دارچین و هل", "unit": "لیوان", "base": 1, "kcal": 4, "p": 0, "c": 1, "f": 0}, {"id": "saffron_tea", "cat": "drinks", "name": "دمنوش زعفران بدون شکر", "unit": "لیوان", "base": 1, "kcal": 2, "p": 0, "c": 0.4, "f": 0}, {"id": "beet_juice", "cat": "drinks", "name": "آب لبو طبیعی (پیش از تمرین)", "unit": "میلی‌لیتر", "base": 100, "kcal": 43, "p": 1.6, "c": 9.6, "f": 0.2}, {"id": "chicken_breast_saffron", "cat": "protein", "name": "سینه مرغ زعفرانی گریل", "unit": "گرم", "base": 100, "kcal": 168, "p": 30.5, "c": 0.5, "f": 4}, {"id": "chicken_breast_lemon", "cat": "protein", "name": "سینه مرغ لیمویی تنوری", "unit": "گرم", "base": 100, "kcal": 162, "p": 30.5, "c": 0.8, "f": 3.4}, {"id": "chicken_breast_curry", "cat": "protein", "name": "سینه مرغ کاری کم‌روغن", "unit": "گرم", "base": 100, "kcal": 174, "p": 29.5, "c": 2, "f": 4.8}, {"id": "chicken_meatball", "cat": "protein", "name": "کوفته‌قلقلی سینه مرغ تنوری", "unit": "گرم", "base": 100, "kcal": 170, "p": 26, "c": 4, "f": 5}, {"id": "turkey_meatball", "cat": "protein", "name": "کوفته‌قلقلی بوقلمون تنوری", "unit": "گرم", "base": 100, "kcal": 162, "p": 26.5, "c": 3.5, "f": 4.2}, {"id": "beef_meatball", "cat": "protein", "name": "کوفته‌قلقلی گوشت گوساله کم‌چرب", "unit": "گرم", "base": 100, "kcal": 195, "p": 24, "c": 4.5, "f": 8.8}, {"id": "beef_kebab_skewer", "cat": "iranian", "name": "کباب چوبی فیله گوساله و سبزیجات", "unit": "گرم", "base": 100, "kcal": 172, "p": 24, "c": 4, "f": 6.5}, {"id": "chicken_kebab_skewer", "cat": "iranian", "name": "کباب چوبی سینه مرغ و فلفل دلمه‌ای", "unit": "گرم", "base": 100, "kcal": 152, "p": 26, "c": 3.5, "f": 3.6}, {"id": "trout_stuffed", "cat": "iranian", "name": "قزل‌آلا شکم‌پر با سبزی معطر", "unit": "گرم", "base": 100, "kcal": 178, "p": 23, "c": 3.5, "f": 7.8}, {"id": "salmon_teriyaki", "cat": "iranian", "name": "سالمون گریل با سس تریاکی کم‌شکر", "unit": "گرم", "base": 100, "kcal": 218, "p": 22, "c": 5, "f": 12}, {"id": "shrimp_garlic", "cat": "iranian", "name": "میگو گریل با سیر و آبلیمو", "unit": "گرم", "base": 100, "kcal": 112, "p": 23.5, "c": 1.5, "f": 1.4}, {"id": "shrimp_spicy", "cat": "iranian", "name": "خوراک میگو بندری کم‌روغن", "unit": "گرم", "base": 100, "kcal": 138, "p": 21, "c": 7.5, "f": 2.8}, {"id": "egg_boiled_salad", "cat": "breakfast_snacks", "name": "سالاد تخم‌مرغ آب‌پز و ماست یونانی", "unit": "گرم", "base": 100, "kcal": 132, "p": 11.5, "c": 2.5, "f": 8.2}, {"id": "avocado_egg_toast", "cat": "breakfast_snacks", "name": "تست جو با آووکادو و تخم‌مرغ آب‌پز", "unit": "پرس", "base": 1, "kcal": 285, "p": 12.5, "c": 21, "f": 16.5}, {"id": "cottage_berry_bowl", "cat": "breakfast_snacks", "name": "کاسه پنیر کاتیج با توت‌فرنگی و گردو", "unit": "پرس", "base": 1, "kcal": 245, "p": 18.5, "c": 14, "f": 12.5}, {"id": "yogurt_granola_bowl", "cat": "breakfast_snacks", "name": "کاسه ماست یونانی با گرانولا و موز", "unit": "پرس", "base": 1, "kcal": 295, "p": 16.5, "c": 42, "f": 6.5}, {"id": "peanut_banana_toast", "cat": "breakfast_snacks", "name": "تست سبوس‌دار با کره بادام‌زمینی و موز", "unit": "پرس", "base": 1, "kcal": 275, "p": 9.5, "c": 38, "f": 10}, {"id": "tahini_date_toast", "cat": "breakfast_snacks", "name": "نان سنگک با ارده و شیره خرما", "unit": "پرس", "base": 1, "kcal": 310, "p": 8.5, "c": 44, "f": 11.5}, {"id": "cheese_walnut_sangak", "cat": "breakfast_snacks", "name": "نان سنگک با پنیر کم‌چرب و گردو", "unit": "پرس", "base": 1, "kcal": 285, "p": 11.5, "c": 32, "f": 12.5}, {"id": "cheese_cucumber_tomato", "cat": "breakfast_snacks", "name": "لقمه پنیر سفید، خیار، گوجه و سبزی", "unit": "پرس", "base": 1, "kcal": 235, "p": 10.5, "c": 31, "f": 7.5}, {"id": "hummus_veggie", "cat": "breakfast_snacks", "name": "حمص با هویج و کرفس تازه", "unit": "پرس", "base": 1, "kcal": 195, "p": 8.5, "c": 22, "f": 8.5}, {"id": "rice_cake_pb", "cat": "breakfast_snacks", "name": "۲ عدد رایس کیک با ۱ قاشق کره بادام‌زمینی", "unit": "پرس", "base": 1, "kcal": 165, "p": 5.5, "c": 18, "f": 8.5}, {"id": "rice_cake_honey", "cat": "breakfast_snacks", "name": "۲ عدد رایس کیک با ۱ قاشق عسل (قبل تمرین)", "unit": "پرس", "base": 1, "kcal": 134, "p": 1.5, "c": 32, "f": 0.6}, {"id": "banana_dates_pre", "cat": "breakfast_snacks", "name": "موز + ۳ عدد خرما (میان‌وعده قبل تمرین)", "unit": "پرس", "base": 1, "kcal": 174, "p": 1.9, "c": 45, "f": 0.4}, {"id": "whey_oats_shake", "cat": "breakfast_snacks", "name": "شیک وی + ۴۰ گرم جو دوسر + دارچین", "unit": "لیوان", "base": 1, "kcal": 275, "p": 30.5, "c": 29.5, "f": 4.2}, {"id": "kalleh_pro_banana", "cat": "breakfast_snacks", "name": "شیر پروتئینی کاله پرو + ۱ عدد موز", "unit": "پرس", "base": 1, "kcal": 245, "p": 20, "c": 38, "f": 2.4}, {"id": "tuna_salad_bowl", "cat": "iranian", "name": "سالاد تن ماهی رژیمی با ذرت و کاهو", "unit": "پرس", "base": 1, "kcal": 215, "p": 28, "c": 14, "f": 4.5}, {"id": "chicken_salad_bowl", "cat": "iranian", "name": "سالاد سینه مرغ گریل و سبزیجات", "unit": "پرس", "base": 1, "kcal": 225, "p": 32, "c": 10, "f": 5.5}, {"id": "lentil_quinoa_salad", "cat": "iranian", "name": "سالاد عدس و کینوا پروتئینی", "unit": "پرس", "base": 1, "kcal": 245, "p": 13, "c": 38, "f": 4}, {"id": "chickpea_salad", "cat": "iranian", "name": "سالاد نخود، خیار، گوجه و جعفری", "unit": "پرس", "base": 1, "kcal": 210, "p": 9.5, "c": 31, "f": 4.5}, {"id": "roasted_veg_mix", "cat": "vegetables", "name": "سبزیجات تنوری مخلوط (کدو، فلفل، قارچ، هویج)", "unit": "گرم", "base": 100, "kcal": 48, "p": 2, "c": 9.5, "f": 0.6}, {"id": "steamed_veg_mix", "cat": "vegetables", "name": "سبزیجات بخارپز (بروکلی، گل‌کلم، هویج)", "unit": "گرم", "base": 100, "kcal": 36, "p": 2.2, "c": 7.2, "f": 0.3}, {"id": "grilled_tomato", "cat": "vegetables", "name": "گوجه‌فرنگی کبابی", "unit": "عدد", "base": 1, "kcal": 22, "p": 1.1, "c": 4.8, "f": 0.2}, {"id": "grilled_pepper", "cat": "vegetables", "name": "فلفل سبز کبابی", "unit": "عدد", "base": 1, "kcal": 15, "p": 0.7, "c": 3.5, "f": 0.1}, {"id": "baked_onion", "cat": "vegetables", "name": "پیاز کبابی", "unit": "عدد", "base": 1, "kcal": 44, "p": 1.2, "c": 10.2, "f": 0.1}, {"id": "garlic_roasted", "cat": "vegetables", "name": "سیر تنوری", "unit": "گرم", "base": 100, "kcal": 149, "p": 6.4, "c": 33, "f": 0.5}, {"id": "celery_carrot_sticks", "cat": "vegetables", "name": "چوب کرفس و هویج تازه", "unit": "گرم", "base": 100, "kcal": 28, "p": 0.8, "c": 6.3, "f": 0.2}, {"id": "cucumber_mint", "cat": "vegetables", "name": "خیار و نعناع تازه", "unit": "گرم", "base": 100, "kcal": 16, "p": 0.8, "c": 3.8, "f": 0.1}, {"id": "lemon_juice_fresh", "cat": "drinks", "name": "آبلیمو تازه طبیعی", "unit": "قاشق غذاخوری", "base": 1, "kcal": 4, "p": 0.1, "c": 1, "f": 0}, {"id": "verjuice", "cat": "drinks", "name": "آبغوره طبیعی بدون نمک", "unit": "قاشق غذاخوری", "base": 1, "kcal": 3, "p": 0, "c": 0.8, "f": 0}, {"id": "apple_cider_vinegar", "cat": "drinks", "name": "سرکه سیب طبیعی", "unit": "قاشق غذاخوری", "base": 1, "kcal": 3, "p": 0, "c": 0.1, "f": 0}, {"id": "balsamic_vinegar", "cat": "drinks", "name": "سرکه بالزامیک", "unit": "قاشق غذاخوری", "base": 1, "kcal": 14, "p": 0.1, "c": 2.7, "f": 0}, {"id": "soy_sauce_low_sodium", "cat": "fats", "name": "سس سویا کم‌نمک", "unit": "قاشق غذاخوری", "base": 1, "kcal": 9, "p": 1.3, "c": 0.8, "f": 0}, {"id": "hot_sauce", "cat": "fats", "name": "سس فلفل تند (بدون شکر)", "unit": "قاشق غذاخوری", "base": 1, "kcal": 5, "p": 0.2, "c": 1, "f": 0}, {"id": "bbq_sauce_diet", "cat": "fats", "name": "سس باربیکیو کم‌شکر", "unit": "قاشق غذاخوری", "base": 1, "kcal": 18, "p": 0.2, "c": 4.2, "f": 0}, {"id": "ketchup_diet", "cat": "fats", "name": "سس کچاپ کم‌شکر", "unit": "قاشق غذاخوری", "base": 1, "kcal": 12, "p": 0.2, "c": 2.8, "f": 0}, {"id": "tzatziki_sauce", "cat": "dairy", "name": "سس ماست و سیر و شوید رژیمی", "unit": "قاشق غذاخوری", "base": 1, "kcal": 18, "p": 1.6, "c": 1.2, "f": 0.7}, {"id": "guacamole", "cat": "fats", "name": "گواکامولی (آووکادو و لیمو)", "unit": "گرم", "base": 100, "kcal": 155, "p": 2, "c": 8.5, "f": 14}, {"id": "flax_oil", "cat": "fats", "name": "روغن بذر کتان (امگا ۳ گیاهی)", "unit": "قاشق غذاخوری", "base": 1, "kcal": 120, "p": 0, "c": 0, "f": 13.6}, {"id": "walnut_oil", "cat": "fats", "name": "روغن گردو", "unit": "قاشق غذاخوری", "base": 1, "kcal": 120, "p": 0, "c": 0, "f": 13.6}, {"id": "pumpkin_seed_oil", "cat": "fats", "name": "روغن تخمه کدو", "unit": "قاشق غذاخوری", "base": 1, "kcal": 120, "p": 0, "c": 0, "f": 13.6}, {"id": "black_seed_oil", "cat": "fats", "name": "روغن سیاهدانه", "unit": "قاشق چایخوری", "base": 1, "kcal": 40, "p": 0, "c": 0, "f": 4.5}, {"id": "cocoa_powder", "cat": "breakfast_snacks", "name": "پودر کاکائو تلخ بدون شکر", "unit": "قاشق غذاخوری", "base": 1, "kcal": 12, "p": 1.1, "c": 3, "f": 0.7}, {"id": "cinnamon_powder", "cat": "breakfast_snacks", "name": "پودر دارچین", "unit": "قاشق چایخوری", "base": 1, "kcal": 6, "p": 0.1, "c": 2.1, "f": 0}, {"id": "turmeric_powder", "cat": "breakfast_snacks", "name": "زردچوبه", "unit": "قاشق چایخوری", "base": 1, "kcal": 9, "p": 0.3, "c": 2, "f": 0.1}, {"id": "whey_yogurt_bowl", "cat": "breakfast_snacks", "name": "ماست یونانی + ۱ اسکوپ وی (دسر پروتئینی)", "unit": "پرس", "base": 1, "kcal": 230, "p": 39, "c": 8.5, "f": 4.2}, {"id": "casein_pudding", "cat": "breakfast_snacks", "name": "پودینگ کازئین قبل خواب (۱ اسکوپ + شیر کم‌چرب)", "unit": "پرس", "base": 1, "kcal": 185, "p": 29, "c": 10.5, "f": 3}, {"id": "boiled_corn_cup", "cat": "carbs", "name": "ذرت بخارپز بدون کره (لیوانی)", "unit": "لیوان", "base": 1, "kcal": 145, "p": 5, "c": 31, "f": 2.2}, {"id": "baked_sweet_potato_fries", "cat": "carbs", "name": "چیپس سیب‌زمینی شیرین تنوری", "unit": "گرم", "base": 100, "kcal": 115, "p": 2.2, "c": 24, "f": 1.2}, {"id": "baked_potato_wedges", "cat": "carbs", "name": "سیب‌زمینی وجز تنوری کم‌روغن", "unit": "گرم", "base": 100, "kcal": 118, "p": 2.4, "c": 23, "f": 2}, {"id": "kateh_saffron", "cat": "carbs", "name": "کته زعفرانی بدون روغن", "unit": "گرم", "base": 100, "kcal": 130, "p": 2.7, "c": 28, "f": 0.3}, {"id": "kateh_dill", "cat": "carbs", "name": "کته شوید بدون روغن", "unit": "گرم", "base": 100, "kcal": 128, "p": 2.8, "c": 27.5, "f": 0.3}, {"id": "tahdig_rice", "cat": "carbs", "name": "ته‌دیگ برنجی (برای ثبت دقیق)", "unit": "گرم", "base": 100, "kcal": 265, "p": 3.5, "c": 39, "f": 10.5}, {"id": "tahdig_potato", "cat": "carbs", "name": "ته‌دیگ سیب‌زمینی (برای ثبت دقیق)", "unit": "گرم", "base": 100, "kcal": 240, "p": 2.5, "c": 31, "f": 11.5}, {"id": "barley_porridge", "cat": "carbs", "name": "حریره جو پرک با شیر کم‌چرب", "unit": "گرم", "base": 100, "kcal": 92, "p": 4.2, "c": 15.5, "f": 1.6}, {"id": "wheat_porridge", "cat": "carbs", "name": "حریره گندم کامل", "unit": "گرم", "base": 100, "kcal": 95, "p": 3.8, "c": 17, "f": 1.2}, {"id": "rice_porridge", "cat": "carbs", "name": "حریره برنج ورزشی (با آب)", "unit": "گرم", "base": 100, "kcal": 78, "p": 1.5, "c": 17.5, "f": 0.2}, {"id": "muesli_no_sugar", "cat": "breakfast_snacks", "name": "موسلی بدون شکر (جو و میوه خشک)", "unit": "گرم", "base": 100, "kcal": 368, "p": 10.5, "c": 66, "f": 6.2}, {"id": "bran_flakes", "cat": "breakfast_snacks", "name": "غلات صبحانه سبوس‌دار بدون شکر", "unit": "گرم", "base": 100, "kcal": 325, "p": 10.2, "c": 68, "f": 2.4}, {"id": "rye_crispbread", "cat": "carbs", "name": "نان خشک چاودار (واسا)", "unit": "برش", "base": 1, "kcal": 35, "p": 1, "c": 6.5, "f": 0.2}, {"id": "whole_grain_cracker", "cat": "breakfast_snacks", "name": "کراکر سبوس‌دار رژیمی", "unit": "عدد", "base": 1, "kcal": 22, "p": 0.6, "c": 3.5, "f": 0.6}, {"id": "oat_milk_latte", "cat": "drinks", "name": "لاته با شیر جو دوسر بدون شکر", "unit": "لیوان", "base": 1, "kcal": 90, "p": 2.2, "c": 13.5, "f": 2.6}, {"id": "almond_milk_latte", "cat": "drinks", "name": "لاته با شیر بادام بدون شکر", "unit": "لیوان", "base": 1, "kcal": 38, "p": 1.4, "c": 1.8, "f": 2.5}, {"id": "iced_americano", "cat": "drinks", "name": "آیس آمریکانو بدون شکر", "unit": "لیوان", "base": 1, "kcal": 5, "p": 0.2, "c": 0.8, "f": 0}, {"id": "cold_brew", "cat": "drinks", "name": "کلد برو قهوه بدون شکر", "unit": "لیوان", "base": 1, "kcal": 5, "p": 0.2, "c": 0, "f": 0}, {"id": "protein_coffee", "cat": "drinks", "name": "پروکافی (اسپرسو + ۱ اسکوپ وی)", "unit": "لیوان", "base": 1, "kcal": 125, "p": 24.2, "c": 3.5, "f": 1.5}, {"id": "mint_lemonade_diet", "cat": "drinks", "name": "موهیتو رژیمی بدون شکر", "unit": "لیوان", "base": 1, "kcal": 14, "p": 0.3, "c": 3.2, "f": 0}, {"id": "cucumber_mint_water", "cat": "drinks", "name": "دتوکس واتر خیار و لیمو و نعناع", "unit": "لیوان", "base": 1, "kcal": 8, "p": 0.2, "c": 1.8, "f": 0}, {"id": "skyr_berry", "cat": "dairy", "name": "ماست ایسلندی با میوه (بدون شکر اضافه)", "unit": "گرم", "base": 100, "kcal": 74, "p": 9.5, "c": 7.5, "f": 0.4}, {"id": "kalleh_pro_pudding_choco", "cat": "breakfast_snacks", "name": "پودینگ شکلاتی کاله پرو (۲۰۰ گرمی)", "unit": "عدد", "base": 1, "kcal": 156, "p": 20, "c": 14, "f": 2.2}, {"id": "kalleh_pro_yogurt_cup", "cat": "dairy", "name": "ماست همزده پروتئینی کاله پرو (۱۵۰ گرمی)", "unit": "عدد", "base": 1, "kcal": 105, "p": 15, "c": 6.5, "f": 1.5}, {"id": "pegah_protein_milk", "cat": "dairy", "name": "شیر پروتئینی پگاه", "unit": "میلی‌لیتر", "base": 100, "kcal": 54, "p": 7, "c": 4.6, "f": 0.9}, {"id": "mihan_protein_milk", "cat": "dairy", "name": "شیر پروتئینی میهن", "unit": "میلی‌لیتر", "base": 100, "kcal": 55, "p": 7, "c": 4.8, "f": 0.8}, {"id": "kalleh_pro_bar", "cat": "breakfast_snacks", "name": "پروتئین بار کاله پرو", "unit": "عدد", "base": 1, "kcal": 198, "p": 18, "c": 20, "f": 6}, {"id": "doobis_protein_bar", "cat": "breakfast_snacks", "name": "پروتئین بار دوبیس", "unit": "عدد", "base": 1, "kcal": 210, "p": 20, "c": 22, "f": 5.5}, {"id": "karen_energy_bar", "cat": "breakfast_snacks", "name": "انرژی بار ورزشی کارن", "unit": "عدد", "base": 1, "kcal": 185, "p": 10, "c": 26, "f": 4.5}, {"id": "iranian_melon_seed", "cat": "fats", "name": "تخمه خربزه بو داده", "unit": "گرم", "base": 100, "kcal": 550, "p": 27, "c": 15, "f": 46}, {"id": "roasted_almonds", "cat": "fats", "name": "بادام درختی بو داده بدون نمک", "unit": "گرم", "base": 100, "kcal": 598, "p": 21, "c": 21, "f": 52.5}, {"id": "roasted_pistachio", "cat": "fats", "name": "پسته بو داده کم‌نمک (مغز)", "unit": "گرم", "base": 100, "kcal": 569, "p": 21, "c": 28, "f": 45.8}, {"id": "brazil_nuts", "cat": "fats", "name": "آجیل برزیلی (منبع سلنیوم)", "unit": "عدد", "base": 1, "kcal": 33, "p": 0.7, "c": 0.6, "f": 3.3}, {"id": "pine_nuts", "cat": "fats", "name": "مغز دانه کاج", "unit": "گرم", "base": 100, "kcal": 673, "p": 13.7, "c": 13.1, "f": 68.4}, {"id": "poppy_seeds", "cat": "fats", "name": "تخم خشخاش خوراکی", "unit": "گرم", "base": 100, "kcal": 525, "p": 18, "c": 28, "f": 41.6}, {"id": "black_sesame", "cat": "fats", "name": "کنجد سیاه", "unit": "گرم", "base": 100, "kcal": 573, "p": 17.7, "c": 23.4, "f": 49.7}, {"id": "coconut_flakes", "cat": "fats", "name": "پودر نارگیل خشک بدون شکر", "unit": "گرم", "base": 100, "kcal": 660, "p": 6.9, "c": 23.7, "f": 64.5}, {"id": "chia_seed_tbsp", "cat": "fats", "name": "دانه چیا (۱ قاشق غذاخوری)", "unit": "قاشق غذاخوری", "base": 1, "kcal": 58, "p": 2, "c": 5, "f": 3.7}, {"id": "flax_seed_tbsp", "cat": "fats", "name": "بذر کتان آسیاب‌شده (۱ قاشق غذاخوری)", "unit": "قاشق غذاخوری", "base": 1, "kcal": 55, "p": 1.9, "c": 3, "f": 4.3}, {"id": "pb_tbsp", "cat": "fats", "name": "کره بادام‌زمینی طبیعی (۱ قاشق غذاخوری)", "unit": "قاشق غذاخوری", "base": 1, "kcal": 94, "p": 4, "c": 3.2, "f": 8}, {"id": "tahini_tbsp", "cat": "fats", "name": "ارده کنجد (۱ قاشق غذاخوری)", "unit": "قاشق غذاخوری", "base": 1, "kcal": 89, "p": 2.6, "c": 3.2, "f": 8.1}, {"id": "walnut_piece", "cat": "fats", "name": "گردو کامل (۱ عدد مغز)", "unit": "عدد", "base": 1, "kcal": 33, "p": 0.8, "c": 0.7, "f": 3.3}, {"id": "almond_piece", "cat": "fats", "name": "بادام درختی (۱۰ عدد)", "unit": "واحد", "base": 1, "kcal": 70, "p": 2.5, "c": 2.6, "f": 6}, {"id": "pistachio_piece", "cat": "fats", "name": "پسته (۱۰ عدد مغز)", "unit": "واحد", "base": 1, "kcal": 45, "p": 1.6, "c": 2.2, "f": 3.6}, {"id": "hazelnut_piece", "cat": "fats", "name": "فندق (۱۰ عدد)", "unit": "واحد", "base": 1, "kcal": 88, "p": 2.1, "c": 2.3, "f": 8.5}, {"id": "soy_beans_boiled", "cat": "legumes", "name": "دانه سویا پخته", "unit": "گرم", "base": 100, "kcal": 173, "p": 16.6, "c": 9.9, "f": 9}, {"id": "lupini_beans", "cat": "legumes", "name": "لوبیا لوپینی پخته", "unit": "گرم", "base": 100, "kcal": 119, "p": 15.6, "c": 9.9, "f": 2.9}, {"id": "fava_beans_cooked", "cat": "legumes", "name": "باقالی پخته گرم (با گلپر)", "unit": "گرم", "base": 100, "kcal": 110, "p": 7.6, "c": 19.7, "f": 0.4}, {"id": "green_lentil_soup", "cat": "iranian", "name": "عدسی با قارچ و سبزی", "unit": "گرم", "base": 100, "kcal": 108, "p": 7.5, "c": 17, "f": 1.2}, {"id": "laboo_boiled", "cat": "vegetables", "name": "لبو پخته داغ (زمستانی)", "unit": "گرم", "base": 100, "kcal": 44, "p": 1.7, "c": 10, "f": 0.2}, {"id": "shalgham_boiled", "cat": "vegetables", "name": "شلغم پخته داغ", "unit": "گرم", "base": 100, "kcal": 22, "p": 0.7, "c": 5.1, "f": 0.1}, {"id": "corn_canned", "cat": "vegetables", "name": "ذرت کنسروی آبکش‌شده", "unit": "گرم", "base": 100, "kcal": 81, "p": 2.6, "c": 18.6, "f": 0.5}, {"id": "peas_canned", "cat": "vegetables", "name": "نخودفرنگی کنسروی", "unit": "گرم", "base": 100, "kcal": 69, "p": 4.4, "c": 12.6, "f": 0.4}, {"id": "mushroom_canned", "cat": "vegetables", "name": "قارچ اسلایس کنسروی", "unit": "گرم", "base": 100, "kcal": 25, "p": 1.9, "c": 5.1, "f": 0.3}, {"id": "bamboo_salad", "cat": "vegetables", "name": "سالاد سبز با جوانه ماش و گندم", "unit": "گرم", "base": 100, "kcal": 42, "p": 2.4, "c": 7.5, "f": 0.4}, {"id": "spinach_strawberry_salad", "cat": "vegetables", "name": "سالاد اسفناج، توت‌فرنگی و گردو", "unit": "گرم", "base": 100, "kcal": 85, "p": 2.8, "c": 7.2, "f": 5.5}, {"id": "beet_walnut_salad", "cat": "vegetables", "name": "سالاد لبو، انار و گردو", "unit": "گرم", "base": 100, "kcal": 115, "p": 2.6, "c": 13.5, "f": 6}, {"id": "tabbouleh", "cat": "vegetables", "name": "سالاد تبوله (جعفری، بلغور، گوجه)", "unit": "گرم", "base": 100, "kcal": 95, "p": 2.5, "c": 12, "f": 4.5}, {"id": "fattoush", "cat": "vegetables", "name": "سالاد فتوش کم‌نان", "unit": "گرم", "base": 100, "kcal": 72, "p": 2, "c": 10.5, "f": 2.5}];
+    const FOOD_BY_ID = Object.fromEntries(FOOD_DB.map((f) => [f.id, f]));
+
+    let activeFoodCategory = 'all';
     let selectedFoodItem = null;
+
+    function getFoodCatLabel(catId) {
+      const found = FOOD_CATEGORIES.find((c) => c.id === catId);
+      return found ? found.label : '';
+    }
+
+    function renderFoodCategoryTabs() {
+      const tabsEl = document.getElementById('foodCategoryTabs');
+      const countEl = document.getElementById('foodDbCountBadge');
+      if (countEl) countEl.textContent = `${toPersianDigits(FOOD_DB.length)} ماده غذایی و غذای ایرانی`;
+      if (!tabsEl) return;
+
+      tabsEl.innerHTML = '';
+      FOOD_CATEGORIES.forEach((cat) => {
+        const count = cat.id === 'all' ? FOOD_DB.length : FOOD_DB.filter((f) => f.cat === cat.id).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = activeFoodCategory === cat.id;
+        btn.className = isActive
+          ? 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-indigo-600 text-white cursor-pointer'
+          : 'px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 cursor-pointer';
+        btn.textContent = `${cat.label} (${toPersianDigits(count)})`;
+        btn.addEventListener('click', () => {
+          activeFoodCategory = cat.id;
+          renderFoodCategoryTabs();
+          renderFoodDropdown(document.getElementById('mealDescInput')?.value || '');
+          document.getElementById('foodDropdownMenu')?.classList.remove('hidden');
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
 
     function findMatchingFood(queryText) {
       const q = normalizeSearchText(queryText);
       if (!q) return null;
-      return FOOD_DB.find((f) => normalizeSearchText(f.name).includes(q) || q.includes(normalizeSearchText(f.name).split(' ')[0])) || null;
+      return FOOD_DB.find((f) => normalizeSearchText(f.name) === q)
+        || FOOD_DB.find((f) => normalizeSearchText(f.name).includes(q))
+        || FOOD_DB.find((f) => q.includes(normalizeSearchText(f.name).split(' ')[0]))
+        || null;
     }
 
     function computeFoodMacros(food, amount) {
@@ -4213,35 +4564,297 @@ ${planText}
       };
     }
 
+    function buildMealEntryFromFood(foodId, amount, mealTime, dayName) {
+      const food = FOOD_BY_ID[foodId];
+      if (!food || amount <= 0) return null;
+      const m = computeFoodMacros(food, amount);
+      return {
+        day: dayName,
+        mealTime,
+        desc: `${toPersianDigits(amount)} ${food.unit} ${food.name}`,
+        macros: `${toPersianDigits(m.kcal)} کیلوکالری • پروتئین: ${toPersianDigits(m.p)}g • کربوهیدرات: ${toPersianDigits(m.c)}g • چربی: ${toPersianDigits(m.f)}g`,
+        kcal: m.kcal,
+        p: m.p,
+        c: m.c,
+        f: m.f
+      };
+    }
+
+    // موتور چیدمان هوشمند برنامه غذایی ایرانی (متناسب با کالری، ماکروها و شرایط پزشکی)
+    function generateIranianDayPlan(p, dayName, dayIndex) {
+      const target = calculateNutritionMetrics(p);
+      const np = ensureNutritionProfile(p);
+      const conds = np.conditions || [];
+      const isCeliac = conds.includes('celiac');
+      const isLactose = conds.includes('lactose');
+      const isDigestive = conds.includes('digestive');
+      const isDiabetes = conds.includes('low_gi') || conds.includes('diabetes') || conds.includes('pcos');
+      const isHypertension = conds.includes('hypertension');
+      const isLipidOrLiver = conds.includes('dyslipidemia') || conds.includes('fatty_liver');
+      const isCkd = conds.includes('ckd');
+      const isGout = conds.includes('gout');
+      const isGerd = conds.includes('gerd');
+
+      // کسر ماکروهای مکمل‌های روزانه از هدف غذایی (و سقف ایمن پروتئین برای CKD)
+      let suppP = 0, suppC = 0, suppF = 0;
+      (p.supplementsPlan || []).forEach((s) => {
+        suppP += Number(s.p) || 0;
+        suppC += Number(s.c) || 0;
+        suppF += Number(s.f) || 0;
+      });
+      const safeProteinCap = isCkd ? Math.round((target.w || 75) * 0.85) : target.proteinG;
+      const needP = Math.max(45, safeProteinCap - suppP);
+      const needC = Math.max(80, target.carbG - suppC);
+      const needF = Math.max(30, target.fatG - suppF);
+
+      const round10 = (v, minV, maxV) => Math.max(minV, Math.min(maxV, Math.round(v / 10) * 10));
+
+      // تنوع ۷ روزه غذاهای اصیل و ورزشی ایرانی
+      const weeklyMenus = [
+        { // شنبه
+          bCarb: isCeliac ? 'rice_cake' : (isDiabetes ? 'barley_bread' : 'sangak'),
+          bFat: 'walnuts',
+          lunchMain: 'joojeh_boneless',
+          lunchCarb: isDiabetes ? 'brown_rice' : 'white_rice',
+          lunchSide: 'salad_shirazi',
+          dinnerMain: 'beef_lean',
+          dinnerCarb: 'potato_boiled',
+          dinnerSide: 'broccoli'
+        },
+        { // یکشنبه
+          bCarb: isCeliac ? 'quinoa' : 'oats',
+          bFat: 'almonds',
+          lunchMain: 'chicken_breast',
+          lunchCarb: isDiabetes ? 'brown_rice' : 'zereshk_polow',
+          lunchSide: 'salad_mix',
+          dinnerMain: 'trout',
+          dinnerCarb: isDiabetes ? 'brown_rice' : 'white_rice',
+          dinnerSide: 'steamed_veg_mix'
+        },
+        { // دوشنبه
+          bCarb: isCeliac ? 'gf_rice_bread' : (isDiabetes ? 'barley_bread' : 'sangak'),
+          bFat: 'olive_green',
+          lunchMain: isDigestive ? 'chicken_breast' : 'ghormeh_lean',
+          lunchExtraPro: isDigestive ? null : 'chicken_breast',
+          lunchCarb: isDiabetes ? 'brown_rice' : 'white_rice',
+          lunchSide: 'salad_shirazi',
+          dinnerMain: 'turkey_breast',
+          dinnerCarb: 'sweet_potato',
+          dinnerSide: 'salad_mix'
+        },
+        { // سه‌شنبه
+          bCarb: isCeliac ? 'rice_cake' : 'barley_bread',
+          bFat: 'peanut_butter',
+          lunchMain: 'kabab_koobideh_lean',
+          lunchCarb: isDiabetes ? 'brown_rice' : 'white_rice',
+          lunchSide: 'grilled_tomato',
+          dinnerMain: 'tuna_water',
+          dinnerCarb: 'potato_boiled',
+          dinnerSide: 'salad_mix'
+        },
+        { // چهارشنبه
+          bCarb: isCeliac ? 'gf_corn_bread' : 'sangak',
+          bFat: 'walnuts',
+          lunchMain: isDigestive ? 'chicken_fillet' : 'gheimeh_lean',
+          lunchExtraPro: isDigestive ? null : 'chicken_breast',
+          lunchCarb: isDiabetes ? 'brown_rice' : 'white_rice',
+          lunchSide: 'salad_shirazi',
+          dinnerMain: 'salmon',
+          dinnerCarb: isDiabetes ? 'quinoa' : 'white_rice',
+          dinnerSide: 'broccoli'
+        },
+        { // پنجشنبه
+          bCarb: isCeliac ? 'quinoa' : 'oats',
+          bFat: 'almonds',
+          lunchMain: 'chicken_breast_saffron',
+          lunchCarb: isDigestive ? 'white_rice' : (isDiabetes ? 'brown_rice' : 'adas_polow'),
+          lunchSide: isLactose ? 'salad_mix' : 'mast_khiar',
+          dinnerMain: 'khorak_morgh_mush',
+          dinnerCarb: 'potato_baked_skin',
+          dinnerSide: 'salad_mix'
+        },
+        { // جمعه
+          bCarb: isCeliac ? 'gf_rice_bread' : 'sangak',
+          bFat: 'walnuts',
+          lunchMain: 'kabab_barg',
+          lunchCarb: isDiabetes ? 'brown_rice' : 'white_rice',
+          lunchSide: 'salad_shirazi',
+          dinnerMain: 'caspian_whitefish',
+          dinnerCarb: 'sweet_potato',
+          dinnerSide: 'steamed_veg_mix'
+        }
+      ];
+
+      const menu = { ...weeklyMenus[dayIndex % weeklyMenus.length] };
+      // اعمال فیلترهای بالینی مبتنی بر PubMed روی منوی هوشمند ایرانی
+      if (isGout || isLipidOrLiver) {
+        if (['beef_lean', 'kabab_koobideh_lean', 'kabab_barg'].includes(menu.lunchMain)) menu.lunchMain = 'joojeh_boneless';
+        if (['beef_lean'].includes(menu.dinnerMain)) menu.dinnerMain = isGout ? 'turkey_breast' : 'trout';
+      }
+      if (isHypertension || isCkd) {
+        if (menu.dinnerMain === 'tuna_water') menu.dinnerMain = 'chicken_fillet';
+        if (menu.lunchMain === 'kabab_koobideh_lean') menu.lunchMain = 'joojeh_boneless';
+      }
+      if (isGerd) {
+        if (['salad_shirazi', 'grilled_tomato'].includes(menu.lunchSide)) menu.lunchSide = 'cucumber';
+        if (['ghormeh_lean', 'gheimeh_lean'].includes(menu.lunchMain)) {
+          menu.lunchMain = 'chicken_breast_boiled';
+          menu.lunchExtraPro = null;
+        }
+      }
+      if (isCkd) {
+        if (['potato_boiled', 'sweet_potato', 'potato_baked_skin'].includes(menu.dinnerCarb)) menu.dinnerCarb = 'white_rice';
+        if (['broccoli', 'salad_shirazi', 'grilled_tomato'].includes(menu.lunchSide)) menu.lunchSide = 'cucumber';
+        if (['broccoli'].includes(menu.dinnerSide)) menu.dinnerSide = 'lettuce';
+        if (['walnuts', 'almonds', 'peanut_butter'].includes(menu.bFat)) menu.bFat = 'olive_oil';
+      }
+      const items = [];
+      const add = (id, amt, meal) => {
+        const entry = buildMealEntryFromFood(id, amt, meal, dayName);
+        if (entry) items.push(entry);
+      };
+
+      // ۱. صبحانه (۲ تخم‌مرغ کامل + سفیده + کربوهیدرات صبحانه + چربی سالم)
+      const wholeEggs = (isLipidOrLiver || needF < 50) ? 1 : 2;
+      const whiteEggs = Math.max(2, Math.min(6, Math.round((needP * 0.22 - wholeEggs * 6.3) / 3.6)));
+      add('egg_whole', wholeEggs, 'صبحانه');
+      add('egg_white', whiteEggs, 'صبحانه');
+      const bCarbFood = FOOD_BY_ID[menu.bCarb];
+      if (bCarbFood) {
+        const bCarbAmt = bCarbFood.base === 1
+          ? Math.max(2, Math.min(6, Math.round((needC * 0.22) / Math.max(1, bCarbFood.c))))
+          : round10(((needC * 0.22) / Math.max(1, bCarbFood.c)) * 100, 40, 140);
+        add(menu.bCarb, bCarbAmt, 'صبحانه');
+      }
+      add(menu.bFat, menu.bFat === 'olive_oil' ? 1 : (menu.bFat === 'olive_green' ? 30 : 15), 'صبحانه');
+
+      // ۲. میان‌وعده صبح / قبل از تمرین
+      if (!isLactose) {
+        add('greek_yogurt', round10((needP * 0.12 / 10) * 100, 100, 200), 'میان‌وعده صبح');
+      } else {
+        add('almonds', 20, 'میان‌وعده صبح');
+      }
+      add(isDiabetes ? 'green_apple' : 'apple', 1, 'میان‌وعده صبح');
+
+      // ۳. ناهار ایرانی متناسب با پروتئین و کربوهیدرات هدف
+      const lunchProTarget = needP * 0.34;
+      if (menu.lunchExtraPro) {
+        add(menu.lunchMain, 180, 'ناهار');
+        const remLunchP = Math.max(15, lunchProTarget - 17);
+        add(menu.lunchExtraPro, round10((remLunchP / 31) * 100, 80, 200), 'ناهار');
+      } else {
+        const lFood = FOOD_BY_ID[menu.lunchMain];
+        const lAmt = round10((lunchProTarget / Math.max(10, lFood.p)) * 100, 120, 260);
+        add(menu.lunchMain, lAmt, 'ناهار');
+      }
+      const lCarbFood = FOOD_BY_ID[menu.lunchCarb];
+      const lCarbAmt = round10(((needC * 0.34) / Math.max(10, lCarbFood.c)) * 100, 120, 380);
+      add(menu.lunchCarb, lCarbAmt, 'ناهار');
+      add(menu.lunchSide, menu.lunchSide === 'grilled_tomato' ? 2 : 150, 'ناهار');
+      if (needF >= 45) add('olive_oil', 1, 'ناهار');
+
+      // ۴. قبل از تمرین (انرژی سریع)
+      if (!isDiabetes && !isCkd && !isLipidOrLiver) {
+        add('banana', 1, 'قبل از تمرین');
+        if (needC >= 240) add('dates', 3, 'قبل از تمرین');
+      } else if (isCkd) {
+        add('apple', 1, 'قبل از تمرین');
+      } else {
+        add('rice_cake', 2, 'قبل از تمرین');
+      }
+
+      // ۵. شام ایرانی سبک و پرپروتئین
+      const dinnerProTarget = needP * 0.30;
+      const dFood = FOOD_BY_ID[menu.dinnerMain];
+      const dAmt = round10((dinnerProTarget / Math.max(10, dFood.p)) * 100, 120, 250);
+      add(menu.dinnerMain, dAmt, 'شام');
+      const dCarbFood = FOOD_BY_ID[menu.dinnerCarb];
+      const dCarbAmt = round10(((needC * 0.24) / Math.max(10, dCarbFood.c)) * 100, 100, 320);
+      add(menu.dinnerCarb, dCarbAmt, 'شام');
+      add(menu.dinnerSide, 150, 'شام');
+
+      return items;
+    }
+
+    document.getElementById('autoGenNutDayBtn')?.addEventListener('click', () => {
+      const p = getActiveProfile();
+      const activeDay = getActiveNutritionDay(p);
+      const dayIdx = Math.max(0, NUTRITION_WEEKDAYS.indexOf(activeDay));
+      p.nutritionPlan = (p.nutritionPlan || []).filter((it) => (it.day || 'شنبه') !== activeDay);
+      const generated = generateIranianDayPlan(p, activeDay, dayIdx);
+      p.nutritionPlan.push(...generated);
+      saveProfilesToStorage();
+      renderSecondarySections();
+      const notice = document.getElementById('nutritionNotice');
+      notice.textContent = `برنامه غذایی هوشمند ایرانی برای روز «${activeDay}» متناسب با هدف و شرایط پرونده چیده شد ✓ (قابل ویرایش و حذف)`;
+      notice.classList.remove('hidden');
+    });
+
+    document.getElementById('autoGenNutWeekBtn')?.addEventListener('click', () => {
+      const p = getActiveProfile();
+      p.nutritionPlan = [];
+      NUTRITION_WEEKDAYS.forEach((dayName, idx) => {
+        const generated = generateIranianDayPlan(p, dayName, idx);
+        p.nutritionPlan.push(...generated);
+      });
+      saveProfilesToStorage();
+      renderSecondarySections();
+      const notice = document.getElementById('nutritionNotice');
+      notice.textContent = 'برنامه غذایی هوشمند کل هفته (شنبه تا جمعه با ۷ منوی متنوع ایرانی) متناسب با ماکروها و شرایط پرونده ساخته شد ✓';
+      notice.classList.remove('hidden');
+    });
+
     function updateFoodLivePreview() {
       const previewEl = document.getElementById('foodLivePreview');
       const amount = parseFloat(document.getElementById('mealAmountInput').value) || 0;
       const food = selectedFoodItem || findMatchingFood(document.getElementById('mealDescInput').value);
       if (!food || amount <= 0) {
         previewEl.classList.add('hidden');
+        document.getElementById('foodRestrictionWarning')?.classList.add('hidden');
         return;
       }
       document.getElementById('mealUnitLabel').textContent = food.unit;
       const m = computeFoodMacros(food, amount);
       previewEl.textContent = `محاسبه آنی (${toPersianDigits(amount)} ${food.unit} ${food.name}): ${toPersianDigits(m.kcal)} کیلوکالری | پروتئین: ${toPersianDigits(m.p)} گرم | کربوهیدرات: ${toPersianDigits(m.c)} گرم | چربی: ${toPersianDigits(m.f)} گرم`;
       previewEl.classList.remove('hidden');
+
+      const warnEl = document.getElementById('foodRestrictionWarning');
+      if (warnEl) {
+        const warns = checkFoodClinicalWarnings(food.name, getActiveProfile());
+        if (warns.length > 0) {
+          warnEl.innerHTML = `<p class="font-bold">⚠️ هشدار محدودیت پزشکی برای «${food.name}»:</p>` +
+            warns.map((w) => `<p>• <strong>${w.condLabel}:</strong> ${w.reason} <span class="text-[10px] opacity-80">(${w.pmid})</span></p>`).join('');
+          warnEl.classList.remove('hidden');
+        } else {
+          warnEl.classList.add('hidden');
+        }
+      }
     }
 
     function renderFoodDropdown(filterText = '') {
       const menu = document.getElementById('foodDropdownMenu');
       const q = normalizeSearchText(filterText);
-      const matches = FOOD_DB.filter((f) => !q || normalizeSearchText(f.name).includes(q));
+      const matches = FOOD_DB.filter((f) => {
+        const matchCat = activeFoodCategory === 'all' || f.cat === activeFoodCategory;
+        const matchQ = !q || normalizeSearchText(f.name).includes(q) || normalizeSearchText(getFoodCatLabel(f.cat)).includes(q);
+        return matchCat && matchQ;
+      }).slice(0, 60);
       menu.innerHTML = '';
+
+      if (matches.length === 0) {
+        menu.innerHTML = '<div class="px-3 py-2 text-xs text-slate-400">موردی در این دسته یافت نشد؛ می‌توانید دسته را روی «همه دسته‌ها» بگذارید یا دستی ثبت کنید.</div>';
+        return;
+      }
 
       matches.forEach((food) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'w-full text-right px-3 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 cursor-pointer';
-        btn.innerHTML = `<span class="font-semibold">${food.name}</span><span class="text-[11px] text-slate-400">هر ${toPersianDigits(food.base)} ${food.unit}: ${toPersianDigits(food.p)}g پروتئین</span>`;
+        btn.innerHTML = `<span class="font-semibold">${food.name}</span><span class="text-[11px] text-slate-400 whitespace-nowrap">${toPersianDigits(food.kcal)} kcal • P:${toPersianDigits(food.p)}g</span>`;
         btn.addEventListener('click', () => {
           selectedFoodItem = food;
           document.getElementById('mealDescInput').value = food.name;
-          document.getElementById('mealAmountInput').value = food.base === 1 ? 2 : 100;
+          document.getElementById('mealAmountInput').value = food.base === 1 ? 1 : 100;
           document.getElementById('mealUnitLabel').textContent = food.unit;
           menu.classList.add('hidden');
           updateFoodLivePreview();
@@ -4279,12 +4892,95 @@ ${planText}
       }
     });
 
+    const NUTRITION_WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+
+    function getActiveNutritionDay(p) {
+      if (p && NUTRITION_WEEKDAYS.includes(p.activeNutritionDay)) return p.activeNutritionDay;
+      return 'شنبه';
+    }
+
+    function renderNutritionDayTabs(p) {
+      const tabsEl = document.getElementById('nutritionDayTabs');
+      const labelEl = document.getElementById('activeNutDayLabel');
+      const activeDay = getActiveNutritionDay(p);
+      if (labelEl) labelEl.textContent = `در حال ثبت برنامه روز: ${activeDay}`;
+      if (!tabsEl) return;
+
+      tabsEl.innerHTML = '';
+      NUTRITION_WEEKDAYS.forEach((dayName) => {
+        const count = (p.nutritionPlan || []).filter((it) => (it.day || 'شنبه') === dayName).length;
+        const isActive = dayName === activeDay;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm cursor-pointer transition-colors'
+          : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 cursor-pointer transition-colors';
+        btn.textContent = count > 0 ? `${dayName} (${toPersianDigits(count)})` : dayName;
+        btn.addEventListener('click', () => {
+          p.activeNutritionDay = dayName;
+          renderSecondarySections();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById('copyNutDayBtn')?.addEventListener('click', () => {
+      const p = getActiveProfile();
+      const srcDay = getActiveNutritionDay(p);
+      const targetVal = document.getElementById('copyNutDayTargetSelect')?.value || 'all';
+      p.nutritionPlan = p.nutritionPlan || [];
+      const srcItems = p.nutritionPlan.filter((it) => (it.day || 'شنبه') === srcDay);
+      const notice = document.getElementById('nutritionNotice');
+      if (srcItems.length === 0) {
+        notice.textContent = `برنامه روز «${srcDay}» خالی است و موردی برای کپی وجود ندارد.`;
+        notice.classList.remove('hidden');
+        return;
+      }
+      const targets = targetVal === 'all'
+        ? NUTRITION_WEEKDAYS.filter((d) => d !== srcDay)
+        : (targetVal === srcDay ? [] : [targetVal]);
+      if (targets.length === 0) {
+        notice.textContent = 'روز مقصد با روز فعلی یکسان است.';
+        notice.classList.remove('hidden');
+        return;
+      }
+      targets.forEach((destDay) => {
+        p.nutritionPlan = p.nutritionPlan.filter((it) => (it.day || 'شنبه') !== destDay);
+        srcItems.forEach((it) => {
+          p.nutritionPlan.push({ ...it, day: destDay });
+        });
+      });
+      saveProfilesToStorage();
+      renderSecondarySections();
+      notice.textContent = targetVal === 'all'
+        ? `برنامه روز «${srcDay}» با موفقیت به همه روزهای هفته کپی شد ✓`
+        : `برنامه روز «${srcDay}» با موفقیت به روز «${targetVal}» کپی شد ✓`;
+      notice.classList.remove('hidden');
+    });
+
+    document.getElementById('clearNutDayBtn')?.addEventListener('click', () => {
+      const p = getActiveProfile();
+      const activeDay = getActiveNutritionDay(p);
+      p.nutritionPlan = (p.nutritionPlan || []).filter((it) => (it.day || 'شنبه') !== activeDay);
+      saveProfilesToStorage();
+      renderSecondarySections();
+      const notice = document.getElementById('nutritionNotice');
+      notice.textContent = `برنامه روز «${activeDay}» پاک شد.`;
+      notice.classList.remove('hidden');
+    });
+
     function renderNutritionProgress() {
       const p = getActiveProfile();
+      const activeDay = getActiveNutritionDay(p);
+      const titleEl = document.getElementById('nutritionProgressTitle');
+      if (titleEl) {
+        titleEl.textContent = `تراز برنامه نوشته‌شده — ${activeDay} (تامین‌شده در برابر باقی‌مانده تا هدف)`;
+      }
       const target = calculateNutritionMetrics(p);
       const totals = { kcal: 0, p: 0, c: 0, f: 0 };
       const suppTotals = { kcal: 0, p: 0, c: 0, f: 0 };
       (p.nutritionPlan || []).forEach((item) => {
+        if ((item.day || 'شنبه') !== activeDay) return;
         totals.kcal += Number(item.kcal) || 0;
         totals.p += Number(item.p) || 0;
         totals.c += Number(item.c) || 0;
@@ -4380,6 +5076,7 @@ ${planText}
       }
 
       const p = getActiveProfile();
+      entry.day = getActiveNutritionDay(p);
       p.nutritionPlan = p.nutritionPlan || [];
       p.nutritionPlan.push(entry);
 
@@ -4918,6 +5615,7 @@ ${planText}
       }
       renderSuppClassTabs();
     renderMedCatalogUI();
+    renderFoodCategoryTabs();
       renderSuppCatalogBrowser(document.getElementById('suppNameInput').value);
       renderSuppDropdown(document.getElementById('suppNameInput').value);
     });
@@ -5409,7 +6107,12 @@ ${planText}
         `پروتئین: ${toPersianDigits(m.proteinG)}g | کربوهیدرات: ${toPersianDigits(m.carbG)}g | چربی مفید: ${toPersianDigits(m.fatG)}g | فیبر: ${toPersianDigits(m.fiberG)}g | آب: ${toPersianDigits(m.waterL)} لیتر`,
         '------------------'
       ];
-      (p.nutritionPlan || []).forEach((item) => lines.push(`• ${item.mealTime}: ${item.desc}${item.macros ? ' (' + item.macros + ')' : ''}`));
+      NUTRITION_WEEKDAYS.forEach((dayName) => {
+        const dayItems = (p.nutritionPlan || []).filter((it) => (it.day || 'شنبه') === dayName);
+        if (dayItems.length === 0) return;
+        lines.push(`=== ${dayName} ===`);
+        dayItems.forEach((item) => lines.push(`• ${item.mealTime}: ${item.desc}${item.macros ? ' (' + item.macros + ')' : ''}`));
+      });
       const ok = await copyTextToClipboard(lines.join('\n'));
       const el = document.getElementById('nutritionNotice');
       el.textContent = ok ? 'متن برنامه غذایی کپی شد!' : 'کپی انجام نشد.';
